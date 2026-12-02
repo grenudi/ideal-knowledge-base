@@ -3,6 +3,7 @@
 How a knowledge base is organised so that an agent answers by one query. This base describes itself: its concepts
 (the practices of organising knowledge; `tad q about` lists them), the decisions and research behind them, and the work ahead.
 Setup once: `./bin/install-tad.sh && tad engine && sh bin/install-ikb.sh`.
+A base may live in a folder of its repository: `base = "knowledge-base"` in the root idealkb.toml says where (default the root); `bin/base-dir.sh` prints it, ikb finds it from anywhere in the repository, and `tad` runs inside that folder.
 
 <!-- idealkb:begin - kept by grenudi/ideal-knowledge-base at the release idealkb.toml names: change it there -->
 ## Finding what is known
