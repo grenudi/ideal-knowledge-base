@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.27.0...v0.28.0) (2026-12-02)
+
+
+### Features
+
+* ikb turn, the author's turns as said in a generic turns table ([#114](https://github.com/grenudi/ideal-knowledge-base/issues/114)) ([4191087](https://github.com/grenudi/ideal-knowledge-base/commit/41910872367b080b5bf1b78480f82b531a5a7b53))
+
 ## [0.27.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.26.0...v0.27.0) (2026-11-24)
 
 
