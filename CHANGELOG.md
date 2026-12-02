@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.31.0...v0.31.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* install-ikb.sh pins ikb 0.8.0, and release-please keeps it with each ikb release ([#125](https://github.com/grenudi/ideal-knowledge-base/issues/125)) ([1392ade](https://github.com/grenudi/ideal-knowledge-base/commit/1392ade5d79e9044afd9233e2d9ffbc727ce90a5))
+
 ## [0.31.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.30.0...v0.31.0) (2026-12-02)
 
 
