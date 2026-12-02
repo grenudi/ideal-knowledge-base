@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.28.0...v0.29.0) (2026-12-02)
+
+
+### Features
+
+* bin/check-licences.sh is generic and takes any licence text (0BSD) ([#117](https://github.com/grenudi/ideal-knowledge-base/issues/117)) ([33c2bfc](https://github.com/grenudi/ideal-knowledge-base/commit/33c2bfcec89b65ae2d46a5d5b9db44740340e10a))
+
 ## [0.28.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.27.0...v0.28.0) (2026-12-02)
 
 
