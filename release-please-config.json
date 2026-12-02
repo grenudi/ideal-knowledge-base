@@ -15,7 +15,8 @@
       "include-component-in-tag": true,
       "draft": true,
       "force-tag-creation": true,
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [{ "type": "generic", "path": "/bin/install-ikb.sh" }]
     }
   }
 }
