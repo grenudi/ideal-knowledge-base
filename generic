@@ -16,6 +16,7 @@ records/turn.sql
 AGENTS.md
 tables.toml
 bin/install-ikb.sh
+bin/check-licences.sh
 queries/upstream.sql
 queries/upstreams.sql
 records/upstream.sql
