@@ -5,7 +5,7 @@
 # as its own (own = [...] in idealkb.toml) is left as it is; where this release changed it, that is said.
 # A generic file the base changed is replaced too, and said: the change shows in the diff, the signal to
 # send it upstream - follow.sh then ends 3, and update-pins.sh leaves it for a person to look at.
-#   follow.sh [--source DIR] BASE VERSION     DIR is a clone of the source that holds the tag vVERSION (default: the
+#   follow.sh [--source DIR] BASE VERSION     BASE is a repository root: its pin file is there, its files are laid in the base folder its idealkb.toml names (base = "knowledge-base"; default the root, see bin/base-dir.sh). DIR is a clone of the source that holds the tag vVERSION (default: the
 #                              clone this script is in, ideal-knowledge-base). A source names, in lines at the top of
 #                              its generic, the base file that holds the pin (#! pin = devicebase.toml; default
 #                              idealkb.toml) and the word of its marker lines (#! marker = template; default idealkb).
@@ -16,7 +16,7 @@ set -eu
 kb=$(cd "$(dirname "$0")/.." && pwd)
 if [ "${1:-}" = --source ]; then [ $# -ge 2 ] || { echo "usage: follow.sh [--source DIR] BASE VERSION" >&2; exit 2; }; kb=$(cd "$2" && pwd); shift 2; fi
 [ $# -eq 2 ] || { echo "usage: follow.sh [--source DIR] BASE VERSION" >&2; exit 2; }
-base=$(cd "$1" && pwd)
+root=$(cd "$1" && pwd)
 new=$2
 git -C "$kb" rev-parse -q --verify "v$new^{commit}" >/dev/null || { echo "follow: no release v$new in $kb" >&2; exit 2; }
 at() { git -C "$kb" show "v$1:$2" 2>/dev/null; }
@@ -25,7 +25,8 @@ who=$(basename "${origin:-$kb}")
 pinname=$(at "$new" generic | sed -n 's/^#! pin = \(.*\)$/\1/p' | head -1); : "${pinname:=idealkb.toml}"
 mark=$(at "$new" generic | sed -n 's/^#! marker = \(.*\)$/\1/p' | head -1); : "${mark:=idealkb}"
 from=$(at "$new" generic | sed -n 's/^#! from = \(.*\)$/\1/p' | head -1)
-pin="$base/$pinname"
+pin="$root/$pinname"
+base=$(sh "$(dirname "$0")/base-dir.sh" "$root") || exit 2
 old=""; own=""
 if [ -f "$pin" ]; then
 	old=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$pin")

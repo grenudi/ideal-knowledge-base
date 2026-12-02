@@ -705,3 +705,25 @@ Needs
 
 Rank
 : 5
+
+
+<a id="base-in-a-folder"></a>
+### a base may live in a folder: base = "knowledge-base" in the root idealkb.toml; tools find it from there
+
+Status
+: in-progress
+
+Note
+: Done in idealkb: bin/base-dir.sh (one rule), follow.sh, check-own.sh, update-pins.sh, followers-answer.sh, ikb finds the base from anywhere in the repository. Left: tad itself runs only inside the folder (a tad change, or a wrapper), CI/make verify of a folder base cd into it; then rust-ide-one moves its base into knowledge-base/ in one change (AGENTS.md and CLAUDE.md stay at the root and point to it).
+
+About
+: follow-by-rhizoid
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Rank
+: 2

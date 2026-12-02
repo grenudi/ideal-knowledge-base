@@ -801,3 +801,31 @@ Scope
 
 Tracked by
 : rhizoid-status-reads-own
+
+
+<a id="2026-12-02-a-base-may-live-in-a-folder"></a>
+### 2026-12-02-a-base-may-live-in-a-folder
+
+Date
+: 2026-12-02
+
+Brief
+: A base lives where the repository root's idealkb.toml says (base = FOLDER, default the root); the folder is free, new ones are knowledge-base
+
+Decision
+: One declared key at the repository root, base = "knowledge-base" in idealkb.toml, says where the base is; it defaults to the root, so root bases are unchanged. bin/base-dir.sh is the one rule; follow.sh, check-own.sh, update-pins.sh, the release gate and ikb find the base from it, so no tool keeps a list of special repositories and a consumers entry needs no subfolder. The pin file stays at the root. New folder bases use the plain name knowledge-base. rust-ide-one moves into knowledge-base/ once the tools are released.
+
+Why
+: The author, 2026-12-02: any folder name will do, and the full name keeps no room for ambiguity. A repository of code keeps its root for the code; the base is one folder, found by one rule.
+
+Rejected
+: A one-off subfolder for rust-ide-one with a special entry in consumers (a list of special repositories). The name ikb-rust-ide-one (names the tool and the repository, not what it holds). kb/ (an abbreviation a reader must know). OWNER/REPO:subfolder in consumers (a second place saying where the base is).
+
+About
+: base-in-a-folder
+
+Scope
+: bases, ikb, update-pins, rust-ide-one
+
+Tracked by
+: base-in-a-folder

@@ -38,6 +38,8 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	said=$(mktemp); own=0
 	rc=0; "$here/bin/follow.sh" --source "$src" "$wt" "$latest" > "$said" || rc=$?
 	case $rc in 0) ;; 3) own=1 ;; *) cat "$said" >&2; return 1 ;; esac
+	basedir=$(sh "$here/bin/base-dir.sh" "$wt") || return 1
+	cd "$basedir"
 	asked=1
 	for q in "about" "next" "find --text a" "row --id a" "recent"; do
 		# shellcheck disable=SC2086 # each line is a query and its parameters, split on purpose

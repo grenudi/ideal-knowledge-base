@@ -7,13 +7,14 @@
 #   check-own.sh BASE [PINFILE...]    (default: idealkb.toml and devicebase.toml, those the base has)
 set -eu
 [ $# -ge 1 ] || { echo "usage: check-own.sh BASE [PINFILE...]" >&2; exit 2; }
-base=$(cd "$1" && pwd); shift
+root=$(cd "$1" && pwd); shift
+base=$(sh "$(dirname "$0")/base-dir.sh" "$root")
 [ $# -gt 0 ] || set -- idealkb.toml devicebase.toml
 bad=0
 for p in "$@"; do
-	[ -f "$base/$p" ] || continue
-	for f in $(sed -n 's/^own = \[\(.*\)\]$/\1/p' "$base/$p" | tr -d '" ' | tr ',' ' '); do
-		why=$(sed -n '/^\[why\]/,/^\[/p' "$base/$p" | sed -n "s|^\"$f\" *= *\"\(.*\)\"\$|\1|p" | head -1)
+	[ -f "$root/$p" ] || continue
+	for f in $(sed -n 's/^own = \[\(.*\)\]$/\1/p' "$root/$p" | tr -d '" ' | tr ',' ' '); do
+		why=$(sed -n '/^\[why\]/,/^\[/p' "$root/$p" | sed -n "s|^\"$f\" *= *\"\(.*\)\"\$|\1|p" | head -1)
 		if [ -z "$why" ]; then echo "$p: $f is kept as the base's own and says no why (add it under [why]: \"$f\" = \"the reason\" or \"upstream:ITEM\")"; bad=1; continue; fi
 		case $why in
 		upstream:*)
