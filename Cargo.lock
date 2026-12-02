@@ -403,8 +403,8 @@ dependencies = [
 
 [[package]]
 name = "tad"
-version = "0.7.1"
-source = "git+https://github.com/creation-guidelines/tad-engine?tag=tad-v0.7.1#561b72802771428e2370139416c80dbf84dacbc3"
+version = "0.8.0"
+source = "git+https://github.com/creation-guidelines/tad-engine?tag=tad-v0.8.0#f4f7451d3d8b5c3a1f18cde503a3a92c8afbec2f"
 dependencies = [
  "anyhow",
  "argenv",

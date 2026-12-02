@@ -72,14 +72,14 @@ fsrc="$work/fsrc"; mkdir -p "$fsrc/queries"
 printf '# generic\nqueries/a.sql\n' > "$fsrc/generic"; echo "-- a v1" > "$fsrc/queries/a.sql"
 $git -C "$fsrc" init -q; $git -C "$fsrc" add -A; $git -C "$fsrc" commit -qm v1; $git -C "$fsrc" tag v0.1.0
 froot="$work/froot"; mkdir -p "$froot/knowledge-base"
-printf 'source = "x/fsrc"\nversion = "0.0.1"\nown = []\nbase = "knowledge-base"\n' > "$froot/idealkb.toml"
+printf 'source = "x/fsrc"\nversion = "0.0.1"\nown = []\n' > "$froot/idealkb.toml"; printf 'base = "knowledge-base"\n' > "$froot/tad.toml"
 sh "$here/bin/follow.sh" --source "$fsrc" "$froot" 0.1.0 > "$work/said" || fail "follow of a folder base ended $?: $(cat "$work/said")"
 [ -f "$froot/knowledge-base/queries/a.sql" ] || fail "the file was not laid in the base folder"
 [ ! -e "$froot/queries" ] || fail "a file was laid at the repository root of a folder base"
 grep -q '^version = "0.1.0"$' "$froot/idealkb.toml" || fail "the pin at the root did not move"
 [ "$(sh "$here/bin/base-dir.sh" "$froot")" = "$froot/knowledge-base" ] || fail "base-dir.sh does not name the folder"
 [ "$(sh "$here/bin/base-dir.sh" "$base")" = "$base" ] || fail "a root base is not its own folder"
-printf 'version = "0.1.0"\nbase = "../out"\n' > "$froot/idealkb.toml"
+printf 'base = "../out"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder outside the repository was taken"; fi
-printf 'version = "0.1.0"\nbase = "nothere"\n' > "$froot/idealkb.toml"
+printf 'base = "nothere"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder that is not there was taken"; fi

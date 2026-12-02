@@ -5,7 +5,7 @@
 # as its own (own = [...] in idealkb.toml) is left as it is; where this release changed it, that is said.
 # A generic file the base changed is replaced too, and said: the change shows in the diff, the signal to
 # send it upstream - follow.sh then ends 3, and update-pins.sh leaves it for a person to look at.
-#   follow.sh [--source DIR] BASE VERSION     BASE is a repository root: its pin file is there, its files are laid in the base folder its idealkb.toml names (base = "knowledge-base"; default the root, see bin/base-dir.sh). DIR is a clone of the source that holds the tag vVERSION (default: the
+#   follow.sh [--source DIR] BASE VERSION     BASE is a repository root: its pin file is there, its files are laid in the base folder its idealkb.toml names (base = "knowledge-base" in the root tad.toml; default the root, see bin/base-dir.sh). DIR is a clone of the source that holds the tag vVERSION (default: the
 #                              clone this script is in, ideal-knowledge-base). A source names, in lines at the top of
 #                              its generic, the base file that holds the pin (#! pin = devicebase.toml; default
 #                              idealkb.toml) and the word of its marker lines (#! marker = template; default idealkb).
