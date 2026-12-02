@@ -661,3 +661,47 @@ Opened
 
 Needs
 : build
+
+
+<a id="licence-check-generic"></a>
+### idealkb lays bin/check-licences.sh in generic, so a base has one copy (ideal-agent's scripts/licence-check is the second)
+
+Status
+: open
+
+Note
+: Asked by ideal-agent roles 2026-12-02. Decided yes: the script is generic, REUSE.toml stays the base's own. Steps: make the script read REUSE.toml only; lay it in generic; ideal-agent drops its copy.
+
+About
+: follow-by-rhizoid
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Rank
+: 5
+
+
+<a id="makefile-parts-generic"></a>
+### what of a base's Makefile idealkb provides (verify, land-regen, licences): a shared include, not the whole file
+
+Status
+: open
+
+Note
+: Asked by ideal-agent roles 2026-12-02 (rust-ide-one copied its Makefile by hand from ideal-agent). Lean: a laid mk/idealkb.mk the base's Makefile includes; look around first at what the bases' Makefiles share.
+
+About
+: follow-by-rhizoid
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Rank
+: 6
