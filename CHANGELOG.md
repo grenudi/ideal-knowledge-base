@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.29.1...v0.30.0) (2026-12-02)
+
+
+### Features
+
+* a base may live in a folder, named by base = in the root idealkb.toml ([#121](https://github.com/grenudi/ideal-knowledge-base/issues/121)) ([968c7a7](https://github.com/grenudi/ideal-knowledge-base/commit/968c7a7de177753cfa87c6f58b8e57d633c0cb35))
+
 ## [0.29.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.29.0...v0.29.1) (2026-12-02)
 
 
