@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.7.0...ikb-v0.8.0) (2026-12-02)
+
+
+### Features
+
+* the base key is tad.toml's: ikb and the scripts read it, tad 0.8.0 ([#123](https://github.com/grenudi/ideal-knowledge-base/issues/123)) ([76e0736](https://github.com/grenudi/ideal-knowledge-base/commit/76e0736307276b89779e9f6ae1be2e178ced90d4))
+
 ## [0.7.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.6.1...ikb-v0.7.0) (2026-12-02)
 
 
