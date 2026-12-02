@@ -32,7 +32,6 @@ jobs:
           sh bin/test-decisions.sh
           sh bin/test-ready.sh
           sh bin/test-turns.sh
-          sh bin/test-base-folder.sh
           sh bin/test-licences.sh
           sh bin/test-follow.sh
           sh bin/test-own.sh

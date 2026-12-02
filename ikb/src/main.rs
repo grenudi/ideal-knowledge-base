@@ -81,7 +81,9 @@ fn main() {
 /// repository's idealkb.toml names with `base = "FOLDER"` (the root when it names none) - so a base at the root and a
 /// base in a folder are found by one rule, from anywhere inside the repository.
 fn enter_base() {
-    let Ok(mut dir) = std::env::current_dir() else { return };
+    let Ok(mut dir) = std::env::current_dir() else {
+        return;
+    };
     loop {
         if dir.join("tables.toml").is_file() {
             let _ = std::env::set_current_dir(&dir);
@@ -90,10 +92,17 @@ fn enter_base() {
         if let Ok(pin) = std::fs::read_to_string(dir.join("idealkb.toml")) {
             let sub = pin
                 .lines()
-                .find_map(|l| l.strip_prefix("base = \"").and_then(|r| r.strip_suffix('"')))
+                .find_map(|l| {
+                    l.strip_prefix("base = \"")
+                        .and_then(|r| r.strip_suffix('"'))
+                })
                 .unwrap_or(".");
             let b = dir.join(sub);
-            if sub != "." && !sub.starts_with('/') && !sub.contains("..") && b.join("tables.toml").is_file() {
+            if sub != "."
+                && !sub.starts_with('/')
+                && !sub.contains("..")
+                && b.join("tables.toml").is_file()
+            {
                 let _ = std::env::set_current_dir(&b);
                 return;
             }

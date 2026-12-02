@@ -18,3 +18,11 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
+      - name: ikb finds a base in a folder (the ikb built here, not the released one)
+        working-directory: .
+        run: |
+          cargo build --locked -p ikb
+          TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PWD/target/debug:$PATH"
+          tad engine
+          sh bin/test-base-folder.sh
