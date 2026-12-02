@@ -6,7 +6,7 @@ How a knowledge base is organised so that an agent, or a person, answers a quest
 
 - [Backlog](backlog.md): 43
 - [Concepts](concepts.md): 11
-- [Decisions](decisions.md): 34
+- [Decisions](decisions.md): 35
 - [Hardware](hardware.md): 0
 - [Research](research.md): 19
 - [Session Log](session_log.md): 5

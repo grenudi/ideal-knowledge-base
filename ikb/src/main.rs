@@ -77,39 +77,14 @@ fn main() {
     }
 }
 
-/// Work in the base: the folder with tables.toml, found from the current one upward - itself, or the folder a
-/// repository's idealkb.toml names with `base = "FOLDER"` (the root when it names none) - so a base at the root and a
-/// base in a folder are found by one rule, from anywhere inside the repository.
+/// Work in the base, where tad finds it (tad::base::find: tables.toml up from here, else `base` of the repository's
+/// tad.toml), so ikb and tad read one rule from anywhere in the repository.
 fn enter_base() {
-    let Ok(mut dir) = std::env::current_dir() else {
+    let Ok(cwd) = std::env::current_dir() else {
         return;
     };
-    loop {
-        if dir.join("tables.toml").is_file() {
-            let _ = std::env::set_current_dir(&dir);
-            return;
-        }
-        if let Ok(pin) = std::fs::read_to_string(dir.join("idealkb.toml")) {
-            let sub = pin
-                .lines()
-                .find_map(|l| {
-                    l.strip_prefix("base = \"")
-                        .and_then(|r| r.strip_suffix('"'))
-                })
-                .unwrap_or(".");
-            let b = dir.join(sub);
-            if sub != "."
-                && !sub.starts_with('/')
-                && !sub.contains("..")
-                && b.join("tables.toml").is_file()
-            {
-                let _ = std::env::set_current_dir(&b);
-                return;
-            }
-        }
-        if !dir.pop() {
-            return;
-        }
+    if let Ok(Some(rel)) = tad::base::find(&cwd) {
+        let _ = std::env::set_current_dir(cwd.join(rel));
     }
 }
 

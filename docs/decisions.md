@@ -829,3 +829,34 @@ Scope
 
 Tracked by
 : base-in-a-folder
+
+
+<a id="2026-12-02-the-base-key-is-tads"></a>
+### 2026-12-02-the-base-key-is-tads
+
+Date
+: 2026-12-02
+
+Brief
+: The key that says where the base is lives in tad.toml, which tad owns; tad and ikb both read it
+
+Decision
+: base = "FOLDER" is read from tad.toml at the repository root (default the root), not from idealkb.toml: tad 0.8.0 finds the base from it anywhere in the repository (tad::base::find), ikb uses that call, and bin/base-dir.sh, follow.sh and the pin job read tad.toml. Amends the first decision, which put the key in idealkb.toml; no base had it there yet.
+
+Why
+: tad is a general tool and idealkb.toml is idealkb's file; the fact is kept once, where the tool that must find it owns it. tad-engine released it (tad-v0.8.0) on the Top Coordinator's routing.
+
+Rejected
+: Keeping the key in idealkb.toml and having tad read it (couples a general tool to one project's file). Two keys kept in step (one fact in two places).
+
+About
+: base-in-a-folder
+
+Amends
+: 2026-12-02-a-base-may-live-in-a-folder
+
+Scope
+: bases, tad, ikb
+
+Tracked by
+: base-in-a-folder
