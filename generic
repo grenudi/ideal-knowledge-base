@@ -12,6 +12,7 @@ records/backlog.sql
 records/session-log.sql
 records/source.sql
 records/summary.sql
+records/turn.sql
 AGENTS.md
 tables.toml
 bin/install-ikb.sh

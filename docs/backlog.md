@@ -642,3 +642,22 @@ Opened
 
 Needs
 : build
+
+
+<a id="author-turns-in-the-base"></a>
+### ikb turn: the author's turns as said, a generic turns table in every base
+
+Status
+: done
+
+Note
+: Asked by ideal-agent's builder 2026-12-02: his words live with the work they shaped (marshall-oco/conversation frozen). Table turns: id, at (offset), by, text, about, after. session_log stays the log of work (dated, no verbatim text).
+
+About
+: follow-by-rhizoid
+
+Opened
+: 2026-12-02
+
+Needs
+: build
