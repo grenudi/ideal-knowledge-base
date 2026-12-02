@@ -2,7 +2,7 @@
 # Every tracked file has a licence, and every licence named has its text in the repository: a file is covered
 # when a [[annotations]] path (one string or a list) in REUSE.toml matches it (** any depth, * within a folder) or its first 20 lines
 # carry SPDX-License-Identifier. The text of MIT is LICENSE-MIT, Apache-2.0 LICENSE-APACHE, CC-BY-SA-4.0
-# LICENSE-CC-BY-SA-4.0. Ends 0 when all is covered, 1 when not. Needs git, sed, grep.
+# LICENSE-CC-BY-SA-4.0; any other licence (0BSD ...) has LICENSE-ID, or LICENSE when it is the only one. Ends 0 when all is covered, 1 when not. Needs git, sed, grep.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
 bad=0
@@ -20,7 +20,7 @@ ids=$({ sed -n 's/^SPDX-License-Identifier = "\(.*\)"$/\1/p' REUSE.toml 2>/dev/n
 for id in $ids; do
 	case $id in
 	MIT) t=LICENSE-MIT ;; Apache-2.0) t=LICENSE-APACHE ;; CC-BY-SA-4.0) t=LICENSE-CC-BY-SA-4.0 ;;
-	*) echo "no known text file for the licence $id (add it to this script)"; bad=1; continue ;;
+	*) if [ -s "LICENSE-$id" ]; then t=LICENSE-$id; elif [ $(echo "$ids" | wc -w) = 1 ]; then t=LICENSE; else t=LICENSE-$id; fi ;;
 	esac
 	[ -s "$t" ] || { echo "the licence $id has no text: $t"; bad=1; }
 done
