@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.29.0...v0.29.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* check-licences.sh takes the licence texts and REUSE.toml as covered ([#119](https://github.com/grenudi/ideal-knowledge-base/issues/119)) ([1fcc3bf](https://github.com/grenudi/ideal-knowledge-base/commit/1fcc3bfeedfe339ac741a65c6eb4c8f48f5f1673))
+
 ## [0.29.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.28.0...v0.29.0) (2026-12-02)
 
 
