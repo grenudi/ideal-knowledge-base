@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.31.1...v0.32.0) (2026-12-03)
+
+
+### Features
+
+* the generic block says an observed value carries its age and source ([#127](https://github.com/grenudi/ideal-knowledge-base/issues/127)) ([4bb63b0](https://github.com/grenudi/ideal-knowledge-base/commit/4bb63b07e0f095c21ddf2b097f4cac650cfb9e04))
+
 ## [0.31.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.31.0...v0.31.1) (2026-12-02)
 
 
