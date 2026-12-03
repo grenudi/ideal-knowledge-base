@@ -749,3 +749,22 @@ Needs
 
 Proof
 : bin/test-licences.sh passes with the script a one-line call; ideal-agent shell-logic counts no logic in it
+
+
+<a id="things-and-answers"></a>
+### A thing's kind and its eleven answers as rows: ikb thing, ikb answer, a query for what is left unanswered
+
+Status
+: open
+
+Note
+: Consultation 2026-12-03 (author via Top): ikb on the party that turns one-research's system into a tool. Proposal sent to ideal-agent roles; build only what both agree.
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Proof
+: bin/test-things.sh: record a thing, answer some questions, the open-questions query lists the rest

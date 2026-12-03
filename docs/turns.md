@@ -32,3 +32,19 @@ Text
 
 About
 : generic-queries
+
+
+<a id="2026-12-03-120000"></a>
+### 2026-12-03-120000
+
+At
+: 2026-12-03T12:00:00+01:00
+
+By
+: ikb-cli
+
+Text
+: i think ikb should also be on this consultation party, so that maybe it could be made into ikb structures and ergonomics of adding and reading those as records
+
+About
+: things-and-answers
