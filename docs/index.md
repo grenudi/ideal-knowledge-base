@@ -8,10 +8,14 @@ How a knowledge base is organised so that an agent, or a person, answers a quest
 - [Concepts](concepts.md): 11
 - [Decisions](decisions.md): 35
 - [Hardware](hardware.md): 0
+- [Kinds](kinds.md): 7
 - [Research](research.md): 19
 - [Session Log](session_log.md): 6
 - [Sources](sources.md): 43
 - [Summaries](summaries.md): 0
+- [Thing Answers](thing_answers.md): 0
+- [Thing Questions](thing_questions.md): 11
+- [Things](things.md): 0
 - [Turns](turns.md): 3
 - [Upstream Items](upstream_items.md): 1
 - [Upstreams](upstreams.md): 1
