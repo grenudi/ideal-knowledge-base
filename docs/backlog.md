@@ -768,3 +768,25 @@ Needs
 
 Proof
 : bin/test-things.sh: record a thing, answer some questions, the open-questions query lists the rest
+
+
+<a id="kinds-seq"></a>
+### kinds get a seq like thing_questions, so one-research's overview types no order of the seven
+
+Status
+: open
+
+Note
+: From one-research (2026-12-03). A new field: docs and the three device bases take it first (own tables), then release. Its 18 notions' name equal to kinds.title is not checkable by tad across tables: left.
+
+About
+: things-and-answers
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Proof
+: bin/test-things.sh reads kinds in order
