@@ -13,6 +13,11 @@ records/session-log.sql
 records/source.sql
 records/summary.sql
 records/turn.sql
+records/thing.sql
+records/answer.sql
+queries/unanswered.sql
+data/kinds.json
+data/thing_questions.json
 AGENTS.md
 tables.toml
 bin/install-ikb.sh
