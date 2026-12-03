@@ -727,3 +727,25 @@ Needs
 
 Rank
 : 2
+
+
+<a id="check-licences-in-ikb"></a>
+### Move the licence check's logic out of shell: ikb check-licences, bin/check-licences.sh shrinks to one call
+
+Status
+: open
+
+Note
+: Sign from ideal-agent roles (drift round 2026-12-03): the generic bin/check-licences.sh has sed and a loop, counted in every follower. Practice 21. Home: an ikb subcommand; CI calls it. Needs ikb installed before the check in tad.yml (today the check runs before install).
+
+About
+: licence-check-generic
+
+Opened
+: 2026-12-03
+
+Needs
+: build
+
+Proof
+: bin/test-licences.sh passes with the script a one-line call; ideal-agent shell-logic counts no logic in it
