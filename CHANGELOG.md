@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.33.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.32.0...v0.33.0) (2026-12-03)
+
+
+### Features
+
+* ikb thing, ikb answer and tad q unanswered: a thing's kind and its eleven answers as rows ([#133](https://github.com/grenudi/ideal-knowledge-base/issues/133)) ([d869494](https://github.com/grenudi/ideal-knowledge-base/commit/d8694947a061759877e2bdb16cc554794a750b90))
+
+
+### Bug Fixes
+
+* a pin pull request's body is cut at 40000 bytes, GitHub refuses past 65536 ([#130](https://github.com/grenudi/ideal-knowledge-base/issues/130)) ([149e86c](https://github.com/grenudi/ideal-knowledge-base/commit/149e86ca114746bd0ddafd652450125a433bbfb5))
+* tad q unanswered shows a question left as not known yet, not as missing ([#134](https://github.com/grenudi/ideal-knowledge-base/issues/134)) ([387865a](https://github.com/grenudi/ideal-knowledge-base/commit/387865ab5d31ac43009f509249cdec9b24626c1d))
+
 ## [0.32.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.31.1...v0.32.0) (2026-12-03)
 
 
