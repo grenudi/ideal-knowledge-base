@@ -9,9 +9,9 @@ How a knowledge base is organised so that an agent, or a person, answers a quest
 - [Decisions](decisions.md): 35
 - [Hardware](hardware.md): 0
 - [Research](research.md): 19
-- [Session Log](session_log.md): 5
+- [Session Log](session_log.md): 6
 - [Sources](sources.md): 43
 - [Summaries](summaries.md): 0
-- [Turns](turns.md): 1
+- [Turns](turns.md): 2
 - [Upstream Items](upstream_items.md): 1
 - [Upstreams](upstreams.md): 1
