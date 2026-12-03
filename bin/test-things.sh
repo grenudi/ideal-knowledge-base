@@ -19,13 +19,13 @@ ik thing --title "The hourly pin job" --kind thing-that-runs --level one
 ik thing --title "Why it exists" --kind intent
 must_refuse thing --title "x" --kind not-a-kind
 must_refuse thing --title "x" --kind place --level sometimes
-out=$(q unanswered --thing the-hourly-pin-job); n=$(printf '%s\n' "$out" | grep -c ',unanswered')
+out=$(q unanswered --thing the-hourly-pin-job); n=$(printf '%s\n' "$out" | grep -c ',not known yet')
 [ "$n" = 11 ] || { echo "a new thing leaves $n questions, not 11: $out"; exit 1; }
 ik answer --thing the-hourly-pin-job --question q-which --says "idealkb-update-pins.service" --how read
 ik answer --thing the-hourly-pin-job --question q-why --to why-it-exists --how declared
 ik answer --thing the-hourly-pin-job --question q-until --says "not known yet"
 out=$(q unanswered --thing the-hourly-pin-job)
-[ "$(printf '%s\n' "$out" | grep -c ',unanswered')" = 8 ] || { echo "three answered must leave 8: $out"; exit 1; }
+[ "$(printf '%s\n' "$out" | grep -c ',not known yet')" = 8 ] || { echo "three answered must leave 8: $out"; exit 1; }
 printf '%s\n' "$out" | grep -q 'q-which' && { echo "an answered question is listed: $out"; exit 1; }
 printf '%s\n' "$out" | grep -q 'q-until' && { echo "not known yet counts as given: $out"; exit 1; }
 q unanswered | grep -q 'the-hourly-pin-job.*3 of 11 answered' || { echo "the count is not shown: $(q unanswered)"; exit 1; }
