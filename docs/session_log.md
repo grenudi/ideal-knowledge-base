@@ -94,3 +94,18 @@ Done
 
 About
 : ikb
+
+---
+
+
+<a id="2026-12-03-ways-from-one-research"></a>
+### One sentence of grenudi/one-research's findings in the generic AGENTS block
+
+Entry date
+: 2026-12-03
+
+Done
+: On the author's approval (Approve all, 2026-12-03): the Recording part of the generic AGENTS block says a value from observing something carries its day and source, or is not stored and the query asks (grenudi/one-research WAYS.md, proposal 6).
+
+About
+: generic-queries

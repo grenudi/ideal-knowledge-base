@@ -16,3 +16,19 @@ Text
 
 About
 : 2026-12-02-a-base-may-live-in-a-folder
+
+
+<a id="2026-12-03-000000"></a>
+### 2026-12-03-000000
+
+At
+: 2026-12-03T00:00:00+01:00
+
+By
+: author
+
+Text
+: Approve all
+
+About
+: generic-queries
