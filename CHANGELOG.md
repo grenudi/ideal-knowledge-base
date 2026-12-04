@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.33.0...v0.34.0) (2026-12-04)
+
+
+### Features
+
+* grenudi/one-research is a consumer, the pin job moves it ([#135](https://github.com/grenudi/ideal-knowledge-base/issues/135)) ([e3b7850](https://github.com/grenudi/ideal-knowledge-base/commit/e3b7850d79c8e92b6070afb5aa52f9cf0948a3e5))
+
 ## [0.33.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.32.0...v0.33.0) (2026-12-03)
 
 
