@@ -750,6 +750,9 @@ Needs
 Proof
 : bin/test-licences.sh passes with the script a one-line call; ideal-agent shell-logic counts no logic in it
 
+Rank
+: 7
+
 
 <a id="things-and-answers"></a>
 ### A thing's kind and its eleven answers as rows: ikb thing, ikb answer, a query for what is left unanswered
