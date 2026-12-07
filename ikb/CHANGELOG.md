@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.8.0...ikb-v0.9.0) (2026-12-07)
+
+
+### Features
+
+* ikb name makes ABBR--ROLE--DOMAIN--PURPOSE, the domain the repository ([#140](https://github.com/grenudi/ideal-knowledge-base/issues/140)) ([fa9044f](https://github.com/grenudi/ideal-knowledge-base/commit/fa9044f1cdee8cca72e2ad5e966cf090189b11ee))
+* ikb names a purpose and an agent: ids cut at 24, ikb name, a thing's abbr ([#139](https://github.com/grenudi/ideal-knowledge-base/issues/139)) ([f5e591c](https://github.com/grenudi/ideal-knowledge-base/commit/f5e591c753fd39b45df32f03cd0000b9a0586eb4))
+
 ## [0.8.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.7.0...ikb-v0.8.0) (2026-12-02)
 
 

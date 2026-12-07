@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.34.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.33.0...v0.34.0) (2026-12-07)
+
+
+### Features
+
+* grenudi/one-research is a consumer, the pin job moves it ([#135](https://github.com/grenudi/ideal-knowledge-base/issues/135)) ([e3b7850](https://github.com/grenudi/ideal-knowledge-base/commit/e3b7850d79c8e92b6070afb5aa52f9cf0948a3e5))
+* ikb name makes ABBR--ROLE--DOMAIN--PURPOSE, the domain the repository ([#140](https://github.com/grenudi/ideal-knowledge-base/issues/140)) ([fa9044f](https://github.com/grenudi/ideal-knowledge-base/commit/fa9044f1cdee8cca72e2ad5e966cf090189b11ee))
+* ikb names a purpose and an agent: ids cut at 24, ikb name, a thing's abbr ([#139](https://github.com/grenudi/ideal-knowledge-base/issues/139)) ([f5e591c](https://github.com/grenudi/ideal-knowledge-base/commit/f5e591c753fd39b45df32f03cd0000b9a0586eb4))
+
 ## [0.33.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.32.0...v0.33.0) (2026-12-03)
 
 
