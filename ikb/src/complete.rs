@@ -16,6 +16,10 @@ pub const FIXED: &[(&str, &str)] = &[
         "change fields of one existing row of any table, checked (set TABLE --key K --field NAME=VALUE)",
     ),
     ("remove", "take one row away, checked (remove TABLE --key K)"),
+    (
+        "name",
+        "an agent's full name ABBR--ROLE--PURPOSE, the purpose being a record's id (name --role R --purpose ID)",
+    ),
     ("man", "the man page"),
     (
         "completions",
@@ -39,6 +43,7 @@ pub fn candidates(records: &[Statement], words: &[String], cur: &str) -> Vec<Str
             .collect(),
         Some("help") if words.len() == 1 => names(),
         Some("completions") if words.len() == 1 => SHELLS.iter().map(|s| s.to_string()).collect(),
+        Some("name") => vec!["--role".into(), "--purpose".into(), "--tables".into()],
         Some("set") | Some("remove") => vec![
             "--key".into(),
             "--field".into(),
