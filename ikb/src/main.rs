@@ -126,7 +126,7 @@ fn run() -> Result<()> {
                 for step in ["canon", "render"] {
                     let o = Command::new("tad")
                         .arg(step)
-                        .arg(format!("--tables={tables}"))
+                        .args(table_args(&tables))
                         .output()?;
                     if !o.status.success() {
                         eprint!(
@@ -364,7 +364,7 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
         for step in ["canon", "render"] {
             let o = Command::new("tad")
                 .arg(step)
-                .arg(format!("--tables={tables}"))
+                .args(table_args(tables))
                 .output()?;
             if !o.status.success() {
                 eprint!(
@@ -436,4 +436,26 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
         ));
     }
     Ok(t)
+}
+
+/// The `--tables` argument for tad's canon and render: given only when the caller named a declaration other than the
+/// default. With it tad does not read the base's tad.toml (so `pages = "on-demand"` would not be honoured); without
+/// it tad finds the base itself, as ikb has already.
+fn table_args(tables: &str) -> Vec<String> {
+    if tables == "tables.toml" {
+        Vec::new()
+    } else {
+        vec![format!("--tables={tables}")]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::table_args;
+
+    #[test]
+    fn the_default_declaration_is_left_to_tad() {
+        assert!(table_args("tables.toml").is_empty());
+        assert_eq!(table_args("other.toml"), vec!["--tables=other.toml"]);
+    }
 }

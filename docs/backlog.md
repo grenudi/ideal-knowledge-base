@@ -493,10 +493,10 @@ Needs
 ### Stop committing rendered docs/: render in the Pages workflow
 
 Status
-: open
+: in-progress
 
 Note
-: Steward rule 6 (docs 2026-11-23-structure-rendered-pages-not-committed). The same change gives make verify a new job (check that the pages render) and points the README to the site. Before every base follows, show it on google-walleye-lab with two PRs landed minutes apart; walleye saw data/*.json conflict too, so append order may be next. Objections: the playbook's make rst/site and the docs site read rendered pages, so render first there; data/ stays committed.
+: Author: Render on demand (2026-12-07). tad 0.9.0 has the key: pages = "on-demand" in the root tad.toml (tad render writes nothing; tad render --docs DIR renders on demand; --tables given means tad.toml is not read). Done here: ikb asks tad to canon and render without --tables unless the caller gave one, so the key is honoured. Left: a test with tad 0.9.0 once install-tad.sh moves (rhizoid), idealkb's own CI as the example (pages off, tad render --docs checked), a base's tad.yml checks render succeeds into a scratch folder. one-research is first; docs and playbook keep pages (their site and make rst read them). Earlier objections: the playbook's make rst/site and the docs site read rendered pages.
 
 About
 : follow-by-pin
