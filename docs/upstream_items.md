@@ -37,3 +37,28 @@ Note
 
 Last update
 : 2026-11-17
+
+
+<a id="render-off-by-key"></a>
+### A tad.toml key so tad render writes no pages for a base that renders on demand
+
+Upstream
+: tad-engine
+
+Form
+: question
+
+State
+: draft
+
+From work
+: docs-pages-rendered-in-ci
+
+About
+: follow-by-pin
+
+File
+: upstream/tad-engine/render-off-by-key/
+
+Last update
+: 2026-12-07
