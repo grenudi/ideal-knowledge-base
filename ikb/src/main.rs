@@ -153,9 +153,13 @@ fn run() -> Result<()> {
                     format!("ikb name needs --{f}: ikb name --role ROLE --purpose ID")
                 })
             };
+            let domain = match flag_value(&args, "domain") {
+                Some(d) => d,
+                None => name::repository()?,
+            };
             println!(
                 "{}",
-                name::full(&need("role")?, &need("purpose")?, &name::known())?
+                name::full(&need("role")?, &domain, &need("purpose")?, &name::known())?
             );
         }
         "completions" => {
@@ -410,7 +414,7 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
         "set" => "ikb set TABLE --key K [--key K2] --field NAME=VALUE [--field ...] [--skip-render] [--tables FILE]",
         "remove" => "ikb remove TABLE --key K [--key K2] [--skip-render] [--tables FILE]",
         "completions" => "ikb completions bash|zsh|fish|nushell",
-        "name" => "ikb name --role ROLE --purpose ID [--tables FILE]",
+        "name" => "ikb name --role ROLE --purpose ID [--domain D] [--tables FILE]",
         "help" => "ikb help [COMMAND]",
         _ => "ikb page|man [--tables FILE]",
     };
