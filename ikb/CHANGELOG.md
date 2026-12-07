@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.9.0...ikb-v0.9.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* ikb leaves tad to find the base, so a pages = on-demand key is honoured ([#143](https://github.com/grenudi/ideal-knowledge-base/issues/143)) ([52ffba4](https://github.com/grenudi/ideal-knowledge-base/commit/52ffba4990206d40b0fd581502bb01a16fa4184e))
+
 ## [0.9.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.8.0...ikb-v0.9.0) (2026-12-07)
 
 
