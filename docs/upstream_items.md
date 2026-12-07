@@ -49,7 +49,7 @@ Form
 : question
 
 State
-: draft
+: sent
 
 From work
 : docs-pages-rendered-in-ci
@@ -59,6 +59,18 @@ About
 
 File
 : upstream/tad-engine/render-off-by-key/
+
+Sent on
+: 2026-12-08
+
+Forwarded
+: handed to the tad-engine builder session b-te-rok--builder--tad-engine--render-off-by-key (no issue sent)
+
+Waits
+: tad-engine's release with the key
+
+Note
+: The author said Start it (via Top); that builder builds the key from the finding in tad-engine itself and tells ikb the version when released. Next: when it is released, carry docs-pages-rendered-in-ci and tell one-research.
 
 Last update
 : 2026-12-07
