@@ -18,7 +18,7 @@ pub const FIXED: &[(&str, &str)] = &[
     ("remove", "take one row away, checked (remove TABLE --key K)"),
     (
         "name",
-        "an agent's full name ABBR--ROLE--PURPOSE, the purpose being a record's id (name --role R --purpose ID)",
+        "an agent's full name ABBR--ROLE--DOMAIN--PURPOSE, the purpose being a record's id (name --role R --purpose ID [--domain D])",
     ),
     ("man", "the man page"),
     (
@@ -43,7 +43,12 @@ pub fn candidates(records: &[Statement], words: &[String], cur: &str) -> Vec<Str
             .collect(),
         Some("help") if words.len() == 1 => names(),
         Some("completions") if words.len() == 1 => SHELLS.iter().map(|s| s.to_string()).collect(),
-        Some("name") => vec!["--role".into(), "--purpose".into(), "--tables".into()],
+        Some("name") => vec![
+            "--role".into(),
+            "--purpose".into(),
+            "--domain".into(),
+            "--tables".into(),
+        ],
         Some("set") | Some("remove") => vec![
             "--key".into(),
             "--field".into(),
