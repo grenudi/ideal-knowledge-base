@@ -11,6 +11,7 @@ use tad::statements::Statement;
 mod complete;
 mod edit;
 mod model;
+mod name;
 mod text;
 
 const ABOUT: &str =
@@ -144,6 +145,17 @@ fn run() -> Result<()> {
                 } else {
                     "; canon and render done"
                 }
+            );
+        }
+        "name" => {
+            let need = |f: &str| {
+                flag_value(&args, f).with_context(|| {
+                    format!("ikb name needs --{f}: ikb name --role ROLE --purpose ID")
+                })
+            };
+            println!(
+                "{}",
+                name::full(&need("role")?, &need("purpose")?, &name::known())?
             );
         }
         "completions" => {
@@ -367,9 +379,17 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
     println!(
         "recorded {}{}: {}",
         s.name,
-        id.map(|i| format!(" {i}")).unwrap_or_default(),
+        id.as_ref().map(|i| format!(" {i}")).unwrap_or_default(),
         said.join("; ")
     );
+    // an id without a date is a purpose's name: said on a line of its own, for the session that takes it up
+    let dated = s
+        .params
+        .iter()
+        .any(|p| p.name == "id" && p.summary.starts_with("YYYY-MM-DD"));
+    if let (Some(i), false) = (id, dated) {
+        println!("name {i}");
+    }
     Ok(())
 }
 
@@ -390,6 +410,7 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
         "set" => "ikb set TABLE --key K [--key K2] --field NAME=VALUE [--field ...] [--skip-render] [--tables FILE]",
         "remove" => "ikb remove TABLE --key K [--key K2] [--skip-render] [--tables FILE]",
         "completions" => "ikb completions bash|zsh|fish|nushell",
+        "name" => "ikb name --role ROLE --purpose ID [--tables FILE]",
         "help" => "ikb help [COMMAND]",
         _ => "ikb page|man [--tables FILE]",
     };

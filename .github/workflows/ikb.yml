@@ -26,3 +26,4 @@ jobs:
           export PATH="$HOME/.local/bin:$PWD/target/debug:$PATH"
           tad engine
           sh bin/test-base-folder.sh
+          sh bin/test-names.sh
