@@ -17,5 +17,5 @@ How a knowledge base is organised so that an agent, or a person, answers a quest
 - [Thing Questions](thing_questions.md): 11
 - [Things](things.md): 0
 - [Turns](turns.md): 3
-- [Upstream Items](upstream_items.md): 1
+- [Upstream Items](upstream_items.md): 2
 - [Upstreams](upstreams.md): 1
