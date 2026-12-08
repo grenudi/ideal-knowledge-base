@@ -17,7 +17,6 @@ records/turn.sql
 records/thing.sql
 records/answer.sql
 records/composed-page.sql
-data/composed_pages.json
 queries/unanswered.sql
 data/kinds.json
 data/thing_questions.json
