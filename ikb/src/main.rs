@@ -13,6 +13,8 @@ mod compose;
 mod edit;
 mod model;
 mod name;
+#[cfg(test)]
+mod pin;
 mod text;
 
 const ABOUT: &str =

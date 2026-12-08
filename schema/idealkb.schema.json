@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IdealkbToml",
+  "description": "idealkb.toml: which release of ideal-knowledge-base a base follows, and which generic files it keeps as its own.",
+  "type": "object",
+  "properties": {
+    "own": {
+      "description": "Generic files this base keeps as its own: the pin job and follow leave them as they are.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "description": "Where the pin job finds the releases: OWNER/NAME of the repository (ideal-knowledge-base when not given).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "The release followed, MAJOR.MINOR.PATCH without the v.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ]
+}

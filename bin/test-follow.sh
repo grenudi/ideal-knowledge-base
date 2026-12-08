@@ -83,3 +83,8 @@ printf 'base = "../out"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder outside the repository was taken"; fi
 printf 'base = "nothere"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder that is not there was taken"; fi
+# a source with an origin: the pin's first line names the schema of the release it names
+$git -C "$src2" remote add origin https://github.com/own/slice.git
+sh "$here/bin/follow.sh" --source "$src2" "$base2" 1.1.0 > /dev/null || fail "following with an origin failed"
+[ "$(head -1 "$base2/layer.toml")" = "#:schema https://raw.githubusercontent.com/own/slice/v1.1.0/schema/idealkb.schema.json" ] || fail "the pin does not name its schema: $(head -1 "$base2/layer.toml")"
+[ "$(grep -c '^#:schema ' "$base2/layer.toml")" = 1 ] || fail "the schema line is not one"
