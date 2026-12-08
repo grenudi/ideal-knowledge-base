@@ -1,0 +1,126 @@
+//! `ikb compose`: write every composed page of a base from the named query its row names, or with `--check`
+//! say which page is not what its query writes. A page is the md column of its query's rows, each followed by
+//! a newline - the same bytes `tad q QUERY --format json | jq -r '.[].md'` gives.
+
+use anyhow::{bail, Context, Result};
+use std::path::Path;
+use std::process::Command;
+
+/// One composed page: where it is written, the query that writes it, the value the query is asked with.
+pub struct Page {
+    pub page: String,
+    pub query: String,
+    pub param: Option<String>,
+}
+
+fn tad(args: &[&str]) -> Result<String> {
+    let o = Command::new("tad")
+        .args(args)
+        .output()
+        .context("tad is not on the path (sh bin/install-tad.sh)")?;
+    if !o.status.success() {
+        bail!(
+            "tad {} failed: {}",
+            args.join(" "),
+            String::from_utf8_lossy(&o.stderr).trim()
+        );
+    }
+    Ok(String::from_utf8_lossy(&o.stdout).into_owned())
+}
+
+/// The rows of composed_pages, from `tad sql ... --format json`.
+pub fn pages() -> Result<Vec<Page>> {
+    let json = tad(&[
+        "sql",
+        "SELECT page, query, param FROM composed_pages ORDER BY page",
+        "--format",
+        "json",
+    ])?;
+    parse_pages(&json)
+}
+
+pub fn parse_pages(json: &str) -> Result<Vec<Page>> {
+    let v: serde_json::Value = serde_json::from_str(json).context("composed_pages is not JSON")?;
+    let rows = v.as_array().context("composed_pages is not a list")?;
+    rows.iter()
+        .map(|r| {
+            let s = |k: &str| r.get(k).and_then(|x| x.as_str()).map(str::to_string);
+            Ok(Page {
+                page: s("page").context("a composed page has no page")?,
+                query: s("query").context("a composed page has no query")?,
+                param: s("param").filter(|p| !p.is_empty()),
+            })
+        })
+        .collect()
+}
+
+/// The md column of the query's rows, each followed by a newline.
+pub fn text_of(json: &str) -> Result<String> {
+    let v: serde_json::Value =
+        serde_json::from_str(json).context("the query did not answer JSON")?;
+    let rows = v.as_array().context("the query did not answer a list")?;
+    let mut out = String::new();
+    for r in rows {
+        let md = r
+            .get("md")
+            .and_then(|m| m.as_str())
+            .context("a row of the query has no md column")?;
+        out.push_str(md);
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+fn written(p: &Page) -> Result<String> {
+    let mut args = vec!["q", p.query.as_str()];
+    if let Some(of) = &p.param {
+        args.extend(["--of", of.as_str()]);
+    }
+    args.extend(["--format", "json"]);
+    text_of(&tad(&args)?).with_context(|| format!("page {}", p.page))
+}
+
+/// Write every page (or, with `check`, compare). Returns the pages that were not what their query writes:
+/// changed when writing, differing or missing when checking.
+pub fn run(check: bool) -> Result<Vec<String>> {
+    let mut off = Vec::new();
+    for p in pages()? {
+        let want = written(&p)?;
+        let path = Path::new(&p.page);
+        let has = std::fs::read_to_string(path).ok();
+        if has.as_deref() == Some(want.as_str()) {
+            continue;
+        }
+        off.push(p.page.clone());
+        if !check {
+            if let Some(dir) = path.parent() {
+                std::fs::create_dir_all(dir)?;
+            }
+            let tmp = format!("{}.tmp", p.page);
+            std::fs::write(&tmp, &want)?;
+            std::fs::rename(&tmp, path)?;
+        }
+    }
+    Ok(off)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_page_is_each_md_row_and_a_newline() {
+        let j = r##"[{"md":"# A\n"},{"md":"b"}]"##;
+        assert_eq!(text_of(j).unwrap(), "# A\n\nb\n");
+        assert!(text_of(r#"[{"x":1}]"#).is_err());
+    }
+
+    #[test]
+    fn the_rows_name_page_query_and_param() {
+        let j = r#"[{"page":"docs/composed/a.md","query":"a","param":null},{"page":"docs/composed/concepts/b.md","query":"concept","param":"b"}]"#;
+        let p = parse_pages(j).unwrap();
+        assert_eq!(p.len(), 2);
+        assert_eq!(p[0].param, None);
+        assert_eq!(p[1].param.as_deref(), Some("b"));
+    }
+}

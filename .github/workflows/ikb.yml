@@ -27,3 +27,4 @@ jobs:
           tad engine
           sh bin/test-base-folder.sh
           sh bin/test-names.sh
+          sh bin/test-compose.sh

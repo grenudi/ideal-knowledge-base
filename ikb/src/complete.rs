@@ -20,6 +20,10 @@ pub const FIXED: &[(&str, &str)] = &[
         "name",
         "an agent's full name ABBR--ROLE--DOMAIN--PURPOSE, the purpose being a record's id (name --role R --purpose ID [--domain D])",
     ),
+    (
+        "compose",
+        "write every composed page from the query its row names; --check fails when one is not what its query writes",
+    ),
     ("man", "the man page"),
     (
         "completions",
@@ -43,6 +47,7 @@ pub fn candidates(records: &[Statement], words: &[String], cur: &str) -> Vec<Str
             .collect(),
         Some("help") if words.len() == 1 => names(),
         Some("completions") if words.len() == 1 => SHELLS.iter().map(|s| s.to_string()).collect(),
+        Some("compose") => vec!["--check".into(), "--tables".into()],
         Some("name") => vec![
             "--role".into(),
             "--purpose".into(),
