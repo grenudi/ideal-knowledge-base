@@ -818,10 +818,10 @@ Needs
 ### idealkb.toml gets a generated schema
 
 Status
-: open
+: done
 
 Note
-: From ideal-agent#197 (author go 2026-12-08T20:48:20Z; decision: a producer generates each data file's schema from its Rust types with schemars draft-07, commits it with a test keeping it current, names it on the file's first line by a raw GitHub URL at the producer's tag). idealkb.toml is read by shell (update-pins.sh, follow.sh), so its schema needs a Rust type that models it - a small crate or ikb's own struct - to generate from; decide that first. Same ask as rust-ide-one's item rust-ide-schema-idealkb. Not started; in the queue after docs-pages-rendered-in-ci.
+: Done: ikb/src/pin.rs (IdealkbToml, schemars) with the test schema_from_types::hold -> schema/idealkb.schema.json; bin/follow.sh puts '#:schema' first in each pin it moves, naming the release's schema by raw URL at its tag.
 
 About
 : ikb

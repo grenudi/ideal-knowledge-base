@@ -90,5 +90,10 @@ own = []
 PIN
 fi
 grep -q "^version = \"$new\"$" "$pin" || { echo "follow: the pin did not move" >&2; exit 1; }
+# the pin's first line names the schema of the release it names (generated from ikb/src/pin.rs, held fresh by its test)
+if [ -n "$origin" ]; then
+	sed -i '/^#:schema /d' "$pin"
+	sed -i "1i #:schema https://raw.githubusercontent.com/$origin/v$new/schema/idealkb.schema.json" "$pin"
+fi
 echo "$who $new: ${old:-not followed before} -> $new"
 exit $((drift * 3))
