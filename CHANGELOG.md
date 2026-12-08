@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.0...v0.36.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* data/composed_pages.json is a base's own rows, not a generic file ([#152](https://github.com/grenudi/ideal-knowledge-base/issues/152)) ([50f76f6](https://github.com/grenudi/ideal-knowledge-base/commit/50f76f625b00323708a23594331a7230309606c7))
+
 ## [0.36.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.35.0...v0.36.0) (2026-12-08)
 
 
