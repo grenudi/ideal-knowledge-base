@@ -27,7 +27,9 @@ jobs:
       - name: the life of a patch, recorded and read back
         run: |
           tad engine
-          sh bin/install-ikb.sh
+          # the released ikb the install pin names; in a release PR that release is not published yet, so the ikb
+          # built from this very tree stands in (it is the one that release publishes)
+          sh bin/install-ikb.sh || { cargo build --locked -p ikb && install -D target/debug/ikb "$HOME/.local/bin/ikb"; }
           sh bin/test-upstream.sh
           sh bin/test-decisions.sh
           sh bin/test-ready.sh
