@@ -9,6 +9,7 @@ use std::process::Command;
 use tad::statements::Statement;
 
 mod complete;
+mod compose;
 mod edit;
 mod model;
 mod name;
@@ -161,6 +162,21 @@ fn run() -> Result<()> {
                 "{}",
                 name::full(&need("role")?, &domain, &need("purpose")?, &name::known())?
             );
+        }
+        "compose" => {
+            let check = args.iter().any(|a| a == "--check");
+            let off = compose::run(check)?;
+            if check {
+                if !off.is_empty() {
+                    bail!(
+                        "composed pages not what their query writes: {} (run ikb compose, and commit)",
+                        off.join(", ")
+                    );
+                }
+                println!("composed pages fresh");
+            } else {
+                println!("composed: {} page(s) written", off.len());
+            }
         }
         "completions" => {
             let shell = args.get(1).map(String::as_str).unwrap_or("");
@@ -414,6 +430,7 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
         "set" => "ikb set TABLE --key K [--key K2] --field NAME=VALUE [--field ...] [--skip-render] [--tables FILE]",
         "remove" => "ikb remove TABLE --key K [--key K2] [--skip-render] [--tables FILE]",
         "completions" => "ikb completions bash|zsh|fish|nushell",
+        "compose" => "ikb compose [--check]",
         "name" => "ikb name --role ROLE --purpose ID [--domain D] [--tables FILE]",
         "help" => "ikb help [COMMAND]",
         _ => "ikb page|man [--tables FILE]",

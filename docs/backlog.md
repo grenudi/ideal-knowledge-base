@@ -793,3 +793,22 @@ Needs
 
 Proof
 : bin/test-things.sh reads kinds in order
+
+
+<a id="composed-pages-in-ikb"></a>
+### Composed pages are rows, written and checked by ikb
+
+Status
+: done
+
+Note
+: ikb compose writes every composed_pages row from its query's md column; --check fails on a differing page; record composed-page; test-compose in ikb.yml. one-research and ideal-agent follow by pin and drop their own table and loop script.
+
+About
+: ikb
+
+Opened
+: 2026-12-08
+
+Needs
+: build
