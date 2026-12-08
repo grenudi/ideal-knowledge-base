@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.10.0...ikb-v0.11.0) (2026-12-08)
+
+
+### Features
+
+* **ikb:** idealkb.toml's schema generated from its type, named by follow.sh ([#149](https://github.com/grenudi/ideal-knowledge-base/issues/149)) ([0281555](https://github.com/grenudi/ideal-knowledge-base/commit/0281555021961b719528bf8bf66a4a56ab6644ea))
+
 ## [0.10.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.9.1...ikb-v0.10.0) (2026-12-08)
 
 

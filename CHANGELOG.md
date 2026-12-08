@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.36.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.35.0...v0.36.0) (2026-12-08)
+
+
+### Features
+
+* **ikb:** idealkb.toml's schema generated from its type, named by follow.sh ([#149](https://github.com/grenudi/ideal-knowledge-base/issues/149)) ([0281555](https://github.com/grenudi/ideal-knowledge-base/commit/0281555021961b719528bf8bf66a4a56ab6644ea))
+
+
+### Bug Fixes
+
+* tad's verify builds ikb from the tree when the pinned release is not published yet ([#151](https://github.com/grenudi/ideal-knowledge-base/issues/151)) ([9cc6498](https://github.com/grenudi/ideal-knowledge-base/commit/9cc6498504c8f9fb6ab4f8c764e8f990a1436fb3))
+
 ## [0.35.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.34.1...v0.35.0) (2026-12-08)
 
 
