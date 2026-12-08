@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.34.1...v0.35.0) (2026-12-08)
+
+
+### Features
+
+* **ikb:** compose - composed pages are rows, written and checked by ikb ([#145](https://github.com/grenudi/ideal-knowledge-base/issues/145)) ([a57f740](https://github.com/grenudi/ideal-knowledge-base/commit/a57f7406fc78a6f5b525928176935d660adac198))
+
 ## [0.34.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.34.0...v0.34.1) (2026-12-07)
 
 
