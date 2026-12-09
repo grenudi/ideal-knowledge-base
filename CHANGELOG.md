@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.1...v0.36.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* follow.sh names a schema only in idealkb.toml, only for a GitHub source ([#155](https://github.com/grenudi/ideal-knowledge-base/issues/155)) ([2ac5830](https://github.com/grenudi/ideal-knowledge-base/commit/2ac58309723e775f3eda8eff7b812b6bd19277e4))
+
 ## [0.36.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.0...v0.36.1) (2026-12-08)
 
 
