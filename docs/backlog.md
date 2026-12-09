@@ -831,3 +831,28 @@ Opened
 
 Needs
 : build
+
+
+<a id="ikb-installs-before-tad"></a>
+### Confirm every ikb install is at 0.11.1 before tad's pin moves to 0.13.0
+
+Status
+: open
+
+Note
+: tad 0.13.0 puts the changed: line on stderr; ikb below 0.11.1 refuses update-only records. tad-update-pins.timer is next due Mon 2026-12-14 06:07 CET. Lab machine ikb already 0.11.1 (2026-12-09); consumer pins were 0.10.0/0.11.0, the hourly pin job moves them; check before the 14th.
+
+About
+: follow-by-pin
+
+Opened
+: 2026-12-09
+
+Needs
+: build
+
+Proof
+: every consumer's bin/install-ikb.sh pins 0.11.1 and the lab machine's ikb is 0.11.1; then tell the tad-engine owner session b-te-o--builder--tad-engine--owner
+
+Rank
+: 1
