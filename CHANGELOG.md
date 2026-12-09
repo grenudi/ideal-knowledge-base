@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.5](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.4...v0.36.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* follow lays the install scripts at the repository root, not in a base folder ([#166](https://github.com/grenudi/ideal-knowledge-base/issues/166)) ([5e82ec2](https://github.com/grenudi/ideal-knowledge-base/commit/5e82ec275f99aabbf9ca8028a5554538b4ac6031))
+
 ## [0.36.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.3...v0.36.4) (2026-12-09)
 
 
