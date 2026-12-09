@@ -366,9 +366,11 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
     // a record that only updates must say it changed something: tad prints `changed: TABLE` when it did (on stdout, or on stderr once rows own stdout)
     let only_updates = s.body.contains("UPDATE") && !s.body.contains("INSERT");
     if only_updates
-        && ![&out.stdout, &out.stderr]
-            .iter()
-            .any(|s| String::from_utf8_lossy(s).lines().any(|l| l.starts_with("changed:")))
+        && ![&out.stdout, &out.stderr].iter().any(|s| {
+            String::from_utf8_lossy(s)
+                .lines()
+                .any(|l| l.starts_with("changed:"))
+        })
     {
         bail!(
             "{} matched no row or changed nothing (the item may not exist, or already says this); nothing was kept",
