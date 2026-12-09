@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.3...v0.36.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* check-licences reads the first 20 lines for an id, as it says ([#163](https://github.com/grenudi/ideal-knowledge-base/issues/163)) ([c979330](https://github.com/grenudi/ideal-knowledge-base/commit/c979330f671cf067cdbdb80e28d07f50ab437fab))
+
 ## [0.36.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.2...v0.36.3) (2026-12-09)
 
 
