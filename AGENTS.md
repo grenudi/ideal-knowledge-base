@@ -1,5 +1,7 @@
 # AGENTS.md - ideal-knowledge-base
 
+**Owner**: `ikb-builder` - the role that keeps this repository, whichever session holds it (signing as `ikb-cli`), its session titled `b-ikb-o--builder--ideal-knowledge-base--owner` (decision 2026-12-09-one-lasting-owner-per-project); another session sends it the change - a message, or an upstream item naming grenudi/ideal-knowledge-base - and does not land here itself.
+
 How a knowledge base is organised so that an agent answers by one query. This base describes itself: its concepts
 (the practices of organising knowledge; `tad q about` lists them), the decisions and research behind them, and the work ahead.
 Setup once: `./bin/install-tad.sh && tad engine && sh bin/install-ikb.sh`.
