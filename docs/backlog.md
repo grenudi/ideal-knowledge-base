@@ -840,7 +840,7 @@ Status
 : open
 
 Note
-: tad 0.13.0 puts the changed: line on stderr; ikb below 0.11.1 refuses update-only records. tad-update-pins.timer next due Mon 2026-12-14 06:07 CET. Lab machine ikb 0.11.1 (2026-12-09). ideal-project-playbook was stuck: its pin PRs #37-#45 failed verify on check-licences scanning whole files; fixed in v0.36.4. Next: once the hourly job's 0.36.4 PR lands there, close #37-#45 as superseded (Top's word, 2026-12-09, the base has no owner session); then check all consumers' install pins at 0.11.1 and tell the tad-engine owner. Do not grow check-licences.sh: the author queued relicensing to 0BSD, it will likely go.
+: tad 0.13.0 puts the changed: line on stderr; ikb below 0.11.1 refuses update-only records. tad-update-pins.timer next due Mon 2026-12-14 06:07 CET. Lab machine ikb 0.11.1 (2026-12-09). ideal-project-playbook pin PRs #37-#45 are stale; once the hourly job's newest PR lands there, close them as superseded (Top's word, 2026-12-09; the base has no owner session). Then check all consumers' install pins at 0.11.1 and tell the tad-engine owner.
 
 About
 : follow-by-pin

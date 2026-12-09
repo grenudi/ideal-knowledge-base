@@ -3,10 +3,6 @@
 ## [0.37.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.5...v0.37.0) (2026-12-09)
 
 
-### Features
-
-* 0BSD everywhere - check-licences leaves, follow removes files a release drops ([#168](https://github.com/grenudi/ideal-knowledge-base/issues/168)) ([d192b6b](https://github.com/grenudi/ideal-knowledge-base/commit/d192b6b9774b9cada316dd48aac6b35b6320ac6f))
-
 ## [0.36.5](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.4...v0.36.5) (2026-12-09)
 
 
@@ -15,11 +11,6 @@
 * follow lays the install scripts at the repository root, not in a base folder ([#166](https://github.com/grenudi/ideal-knowledge-base/issues/166)) ([5e82ec2](https://github.com/grenudi/ideal-knowledge-base/commit/5e82ec275f99aabbf9ca8028a5554538b4ac6031))
 
 ## [0.36.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.3...v0.36.4) (2026-12-09)
-
-
-### Bug Fixes
-
-* check-licences reads the first 20 lines for an id, as it says ([#163](https://github.com/grenudi/ideal-knowledge-base/issues/163)) ([c979330](https://github.com/grenudi/ideal-knowledge-base/commit/c979330f671cf067cdbdb80e28d07f50ab437fab))
 
 ## [0.36.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.2...v0.36.3) (2026-12-09)
 
