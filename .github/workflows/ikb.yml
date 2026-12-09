@@ -1,5 +1,8 @@
-# ikb, the Rust command: built and tested on every change.
-name: ikb
+# The checks are declared once, in the Makefile's land-check (one-research's backlog item checks-declared-once): the
+# base (licences, every row and rule, canonical, the pages fresh), ikb the Rust command (fmt, clippy, test), and the
+# shell tests with the ikb built here and the released one. land's local route runs it on the merged tree; this
+# shallow workflow runs the same on GitHub.
+name: check
 on:
   push:
     branches: [main]
@@ -7,24 +10,9 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  land-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: ikb
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets --locked -- -D warnings
-      - run: cargo test --locked
-      - name: ikb finds a base in a folder (the ikb built here, not the released one)
-        working-directory: .
-        run: |
-          cargo build --locked -p ikb
-          TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.local/bin:$PWD/target/debug:$PATH"
-          tad engine
-          sh bin/test-base-folder.sh
-          sh bin/test-names.sh
-          sh bin/test-compose.sh
+      - run: make land-check
