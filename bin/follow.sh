@@ -36,23 +36,25 @@ part() { awk -v m="$mark" '$0 ~ (m ":begin") { on = 1 } on { print } $0 ~ (m ":e
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 drift=0
 for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do
+	# the install scripts are the repository's tooling, at its root bin/ where tad init puts them, never in a base folder
+	bd=$base; case $f in bin/install-ikb.sh | bin/install-tad.sh) bd=$root ;; esac
 	case " $own " in
 	*" $f "*)
 		if [ -n "$old" ] && [ "$(at "$old" "$from$f")" != "$(at "$new" "$from$f")" ]; then
 			echo "$f: the base's own; $who $new changed it - look at whether the base takes it:"
 			at "$new" "$from$f" > "$work/new"
-			diff -u --label "the base's $f" --label "$who $new's" "$base/$f" "$work/new" | sed 's/^/    /' || true
+			diff -u --label "the base's $f" --label "$who $new's" "$bd/$f" "$work/new" | sed 's/^/    /' || true
 		else
 			echo "$f: the base's own"
 		fi
 		continue ;;
 	esac
 	at "$new" "$from$f" > "$work/new"
-	mkdir -p "$(dirname "$base/$f")"
+	mkdir -p "$(dirname "$bd/$f")"
 	if grep -q "$mark:begin" "$work/new"; then
 		part < "$work/new" > "$work/part"
-		if [ -f "$base/$f" ] && grep -q "$mark:begin" "$base/$f"; then
-			part < "$base/$f" > "$work/had"
+		if [ -f "$bd/$f" ] && grep -q "$mark:begin" "$bd/$f"; then
+			part < "$bd/$f" > "$work/had"
 			if [ -n "$old" ]; then at "$old" "$from$f" | part > "$work/was"; else cp "$work/part" "$work/was"; fi
 			if ! cmp -s "$work/had" "$work/was"; then
 				drift=1; echo "$f: the base changed its generic part - replaced; the diff shows the change to send upstream"
@@ -60,21 +62,21 @@ for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do
 			awk -v part="$work/part" -v m="$mark" '
 				$0 ~ (m ":begin") { while ((getline l < part) > 0) print l; skip = 1; next }
 				$0 ~ (m ":end") { skip = 0; next }
-				!skip' "$base/$f" > "$work/out"
-			cmp -s "$work/out" "$base/$f" || { cp "$work/out" "$base/$f"; echo "$f: its generic part is $who $new's"; }
-		elif [ -f "$base/$f" ]; then
-			{ cat "$base/$f"; echo; cat "$work/part"; } > "$work/out" && cp "$work/out" "$base/$f"
+				!skip' "$bd/$f" > "$work/out"
+			cmp -s "$work/out" "$bd/$f" || { cp "$work/out" "$bd/$f"; echo "$f: its generic part is $who $new's"; }
+		elif [ -f "$bd/$f" ]; then
+			{ cat "$bd/$f"; echo; cat "$work/part"; } > "$work/out" && cp "$work/out" "$bd/$f"
 			echo "$f: $who $new's generic part added at its end"
 		else
-			cp "$work/part" "$base/$f"; echo "$f: made, from $who $new's generic part"
+			cp "$work/part" "$bd/$f"; echo "$f: made, from $who $new's generic part"
 		fi
 	else
-		if [ -f "$base/$f" ] && ! cmp -s "$base/$f" "$work/new"; then
-			if [ -z "$old" ] || [ "$(at "$old" "$from$f")" != "$(cat "$base/$f")" ]; then
+		if [ -f "$bd/$f" ] && ! cmp -s "$bd/$f" "$work/new"; then
+			if [ -z "$old" ] || [ "$(at "$old" "$from$f")" != "$(cat "$bd/$f")" ]; then
 				drift=1; echo "$f: the base had its own version - replaced; the diff shows it (send it upstream, or name it own)"
 			fi
 		fi
-		cmp -s "$base/$f" "$work/new" 2>/dev/null || { cp "$work/new" "$base/$f"; echo "$f: $who $new's"; }
+		cmp -s "$bd/$f" "$work/new" 2>/dev/null || { cp "$work/new" "$bd/$f"; echo "$f: $who $new's"; }
 	fi
 done
 if [ -f "$pin" ]; then

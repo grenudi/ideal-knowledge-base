@@ -68,14 +68,16 @@ echo "test-follow: a release that changed no file of the slice leaves the pin"
 # a base in a folder: idealkb.toml at the repository root says where (base = "knowledge-base"); the files are laid there
 # and the pin stays at the root; a base naming a folder outside the repository, or one that is not there, is refused
 printf 'test-follow: a base in a folder is laid in that folder, its pin at the root\n'
-fsrc="$work/fsrc"; mkdir -p "$fsrc/queries"
-printf '# generic\nqueries/a.sql\n' > "$fsrc/generic"; echo "-- a v1" > "$fsrc/queries/a.sql"
+fsrc="$work/fsrc"; mkdir -p "$fsrc/queries" "$fsrc/bin"
+printf '# generic\nqueries/a.sql\nbin/install-ikb.sh\n' > "$fsrc/generic"; echo "-- a v1" > "$fsrc/queries/a.sql"
+echo "# ikb v1" > "$fsrc/bin/install-ikb.sh"
 $git -C "$fsrc" init -q; $git -C "$fsrc" add -A; $git -C "$fsrc" commit -qm v1; $git -C "$fsrc" tag v0.1.0
 froot="$work/froot"; mkdir -p "$froot/knowledge-base"
 printf 'source = "x/fsrc"\nversion = "0.0.1"\nown = []\n' > "$froot/idealkb.toml"; printf 'base = "knowledge-base"\n' > "$froot/tad.toml"
 sh "$here/bin/follow.sh" --source "$fsrc" "$froot" 0.1.0 > "$work/said" || fail "follow of a folder base ended $?: $(cat "$work/said")"
 [ -f "$froot/knowledge-base/queries/a.sql" ] || fail "the file was not laid in the base folder"
 [ ! -e "$froot/queries" ] || fail "a file was laid at the repository root of a folder base"
+[ -f "$froot/bin/install-ikb.sh" ] && [ ! -e "$froot/knowledge-base/bin/install-ikb.sh" ] || fail "the install script was not laid at the repository root, or was laid in the base folder"
 grep -q '^version = "0.1.0"$' "$froot/idealkb.toml" || fail "the pin at the root did not move"
 [ "$(sh "$here/bin/base-dir.sh" "$froot")" = "$froot/knowledge-base" ] || fail "base-dir.sh does not name the folder"
 [ "$(sh "$here/bin/base-dir.sh" "$base")" = "$base" ] || fail "a root base is not its own folder"
