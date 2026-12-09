@@ -79,6 +79,12 @@ for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do
 		cmp -s "$bd/$f" "$work/new" 2>/dev/null || { cp "$work/new" "$bd/$f"; echo "$f: $who $new's"; }
 	fi
 done
+# a file the release no longer carries: `#! remove = FILE` in generic deletes it from the base (said), once it is gone nothing is said
+for f in $(at "$new" generic | sed -n 's/^#! remove = \(.*\)$/\1/p'); do
+	bd=$base; case $f in bin/install-ikb.sh | bin/install-tad.sh) bd=$root ;; esac
+	[ -e "$bd/$f" ] || continue
+	rm -f "$bd/$f"; echo "$f: removed - $who $new no longer carries it"
+done
 if [ -f "$pin" ]; then
 	sed -i "s/^version = \".*\"$/version = \"$new\"/" "$pin"
 else

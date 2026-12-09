@@ -99,3 +99,15 @@ fresh="$work/fresh"; mkdir -p "$fresh/knowledge-base"; printf 'source = "x/fsrc"
 $git -C "$fsrc" remote set-url origin https://example.org/own/slice.git
 sh "$here/bin/follow.sh" --source "$fsrc" "$fresh" 0.1.0 > /dev/null || fail "following a source off GitHub failed"
 [ "$(grep -c '^#:schema ' "$fresh/idealkb.toml")" = 0 ] || fail "a schema line was written for a source off GitHub"
+# a file a release no longer carries: `#! remove = FILE` in generic deletes it from the base, said once, then nothing
+printf 'test-follow: a removed file is deleted from the base, said once\n'
+rsrc="$work/rsrc"; mkdir -p "$rsrc/queries"
+printf '# generic\nqueries/a.sql\n#! remove = bin/old.sh\n' > "$rsrc/generic"; echo "-- a v1" > "$rsrc/queries/a.sql"
+$git -C "$rsrc" init -q; $git -C "$rsrc" add -A; $git -C "$rsrc" commit -qm v1; $git -C "$rsrc" tag v0.1.0
+rbase="$work/rbase"; mkdir -p "$rbase/bin"; echo old > "$rbase/bin/old.sh"
+printf 'source = "x/rsrc"\nversion = "0.0.1"\nown = []\n' > "$rbase/idealkb.toml"
+sh "$here/bin/follow.sh" --source "$rsrc" "$rbase" 0.1.0 > "$work/said" || fail "follow with a remove ended $?: $(cat "$work/said")"
+[ ! -e "$rbase/bin/old.sh" ] || fail "the removed file is still there"
+grep -q 'bin/old.sh: removed' "$work/said" || fail "the removal was not said"
+sh "$here/bin/follow.sh" --source "$rsrc" "$rbase" 0.1.0 > "$work/said" || fail "second follow ended $?"
+! grep -q 'removed' "$work/said" || fail "a removal was said twice"

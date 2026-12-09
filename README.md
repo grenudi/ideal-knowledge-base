@@ -54,4 +54,4 @@ releases bases pin.
 
 ## Licence
 
-MIT OR Apache-2.0, at your choice: [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE). `sh bin/check-licences.sh` (run in CI) checks that every tracked file is covered.
+0BSD: [LICENSE](LICENSE).

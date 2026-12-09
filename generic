@@ -23,7 +23,8 @@ data/thing_questions.json
 AGENTS.md
 tables.toml
 bin/install-ikb.sh
-bin/check-licences.sh
+#! remove = bin/check-licences.sh
+#! remove = bin/test-licences.sh
 queries/upstream.sql
 queries/upstreams.sql
 records/upstream.sql

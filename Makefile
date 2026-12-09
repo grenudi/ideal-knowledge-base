@@ -9,7 +9,6 @@ BUILT = $${CARGO_TARGET_DIR:-$(CURDIR)/target}/debug
 
 .PHONY: land-check
 land-check: $(TOOLS)/tad
-	sh bin/check-licences.sh
 	tad check
 	tad canon && tad render
 	@test -z "$$(git status --porcelain)" || { git status --short; echo "data/ or docs/ is not what tad writes: run tad canon && tad render, and commit"; exit 1; }
@@ -31,7 +30,6 @@ land-check: $(TOOLS)/tad
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-ready.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-turns.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-things.sh
-	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-licences.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-follow.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-own.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-send-up.sh
