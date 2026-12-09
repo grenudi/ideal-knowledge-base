@@ -21,7 +21,13 @@ git -C "$work/kb" tag v0.0.0-check
 failed=0
 for r in $repos; do
 	base="$work/$(echo "$r" | tr / -)"
-	git clone -q --depth 1 "https://github.com/$r" "$base" || { echo "$r: could not be cloned"; failed=1; continue; }
+	if ! git clone -q --depth 1 "https://github.com/$r" "$base" 2>/dev/null; then
+		# a private base answers 404 to a clone without a login: its own CI checks each pin PR, so it is named, not failed
+		if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://github.com/$r")" = 404 ]; then
+			echo "$r: private, not cloned here (its own CI checks its pin PR)"; continue
+		fi
+		echo "$r: could not be cloned"; failed=1; continue
+	fi
 	rc=0; "$work/kb/bin/follow.sh" "$base" 0.0.0-check > "$work/said" || rc=$?
 	case $rc in 0 | 3) ;; *) cat "$work/said"; echo "$r: follow.sh refused"; failed=1; continue ;; esac
 	answers=1
