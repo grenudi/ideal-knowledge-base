@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.11.1...ikb-v0.12.0) (2026-12-09)
+
+
+### Features
+
+* 0BSD everywhere - check-licences leaves, follow removes files a release drops ([#168](https://github.com/grenudi/ideal-knowledge-base/issues/168)) ([d192b6b](https://github.com/grenudi/ideal-knowledge-base/commit/d192b6b9774b9cada316dd48aac6b35b6320ac6f))
+
 ## [0.11.1](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.11.0...ikb-v0.11.1) (2026-12-09)
 
 
