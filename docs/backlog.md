@@ -685,28 +685,6 @@ Rank
 : 6
 
 
-<a id="licence-check-generic"></a>
-### idealkb lays bin/check-licences.sh in generic, so a base has one copy (ideal-agent's scripts/licence-check is the second)
-
-Status
-: in-progress
-
-Note
-: Asked by ideal-agent roles 2026-12-02. Done: the script is in generic, and maps any other licence (0BSD for rust-ide-one) to LICENSE-ID or LICENSE. Left: ideal-agent drops its copy and runs the laid one; each base's CI calls it.
-
-About
-: follow-by-rhizoid
-
-Opened
-: 2026-12-02
-
-Needs
-: build
-
-Rank
-: 5
-
-
 <a id="base-in-a-folder"></a>
 ### a base may live in a folder: base = "knowledge-base" in the root idealkb.toml; tools find it from there
 
@@ -727,31 +705,6 @@ Needs
 
 Rank
 : 2
-
-
-<a id="check-licences-in-ikb"></a>
-### Move the licence check's logic out of shell: ikb check-licences, bin/check-licences.sh shrinks to one call
-
-Status
-: open
-
-Note
-: Sign from ideal-agent roles (drift round 2026-12-03): the generic bin/check-licences.sh has sed and a loop, counted in every follower. Practice 21. Home: an ikb subcommand; CI calls it. Needs ikb installed before the check in tad.yml (today the check runs before install).
-
-About
-: licence-check-generic
-
-Opened
-: 2026-12-03
-
-Needs
-: build
-
-Proof
-: bin/test-licences.sh passes with the script a one-line call; ideal-agent shell-logic counts no logic in it
-
-Rank
-: 7
 
 
 <a id="things-and-answers"></a>
