@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.11.0...ikb-v0.11.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **ikb:** read the changed line from stdout or stderr ([#159](https://github.com/grenudi/ideal-knowledge-base/issues/159)) ([3a72938](https://github.com/grenudi/ideal-knowledge-base/commit/3a72938bcc069bb0bd489cf4147add55aac9c9ec))
+
 ## [0.11.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.10.0...ikb-v0.11.0) (2026-12-08)
 
 

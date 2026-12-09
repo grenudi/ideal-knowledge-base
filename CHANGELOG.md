@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.2...v0.36.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* the followers gate names a private base it cannot clone, not fails ([#160](https://github.com/grenudi/ideal-knowledge-base/issues/160)) ([501ddfd](https://github.com/grenudi/ideal-knowledge-base/commit/501ddfd57eb854b7d89fb9ee3d7aad01747146d5))
+
 ## [0.36.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.1...v0.36.2) (2026-12-09)
 
 
