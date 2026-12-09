@@ -664,7 +664,7 @@ Needs
 
 
 <a id="makefile-parts-generic"></a>
-### what of a base's Makefile idealkb provides (verify, land-regen, licences): a shared include, not the whole file
+### what of a base's Makefile idealkb provides (verify, land-regen): a shared include, not the whole file
 
 Status
 : open
