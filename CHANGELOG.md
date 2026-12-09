@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.5...v0.37.0) (2026-12-09)
+
+
+### Features
+
+* 0BSD everywhere - check-licences leaves, follow removes files a release drops ([#168](https://github.com/grenudi/ideal-knowledge-base/issues/168)) ([d192b6b](https://github.com/grenudi/ideal-knowledge-base/commit/d192b6b9774b9cada316dd48aac6b35b6320ac6f))
+
 ## [0.36.5](https://github.com/grenudi/ideal-knowledge-base/compare/v0.36.4...v0.36.5) (2026-12-09)
 
 
