@@ -90,8 +90,10 @@ own = []
 PIN
 fi
 grep -q "^version = \"$new\"$" "$pin" || { echo "follow: the pin did not move" >&2; exit 1; }
-# the pin's first line names the schema of the release it names (generated from ikb/src/pin.rs, held fresh by its test)
-if [ -n "$origin" ]; then
+# idealkb.toml's first line names the schema of the release it names (generated from ikb/src/pin.rs, held fresh by
+# its test; the raw URL at the release's tag). Only that pin file and only a GitHub source: no other file has such a
+# schema, and no other host serves that URL.
+if [ -n "$origin" ] && [ "$pinname" = idealkb.toml ] && git -C "$kb" remote get-url origin | grep -q 'github\.com'; then
 	sed -i '/^#:schema /d' "$pin"
 	sed -i "1i #:schema https://raw.githubusercontent.com/$origin/v$new/schema/idealkb.schema.json" "$pin"
 fi

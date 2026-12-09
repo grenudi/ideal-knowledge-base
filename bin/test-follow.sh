@@ -83,8 +83,17 @@ printf 'base = "../out"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder outside the repository was taken"; fi
 printf 'base = "nothere"\n' > "$froot/tad.toml"
 if sh "$here/bin/base-dir.sh" "$froot" >/dev/null 2>&1; then fail "a base folder that is not there was taken"; fi
-# a source with an origin: the pin's first line names the schema of the release it names
+# idealkb.toml of a GitHub source names the schema of the release it names, on its first line only; another pin
+# file (the second source's layer.toml) or a source off GitHub has none
+printf 'base = "knowledge-base"\n' > "$froot/tad.toml"
+$git -C "$fsrc" remote add origin https://github.com/own/slice.git
+sh "$here/bin/follow.sh" --source "$fsrc" "$froot" 0.1.0 > /dev/null || fail "following with an origin failed"
+[ "$(head -1 "$froot/idealkb.toml")" = "#:schema https://raw.githubusercontent.com/own/slice/v0.1.0/schema/idealkb.schema.json" ] || fail "idealkb.toml does not name its schema: $(head -1 "$froot/idealkb.toml")"
+[ "$(grep -c '^#:schema ' "$froot/idealkb.toml")" = 1 ] || fail "the schema line is not one"
 $git -C "$src2" remote add origin https://github.com/own/slice.git
 sh "$here/bin/follow.sh" --source "$src2" "$base2" 1.1.0 > /dev/null || fail "following with an origin failed"
-[ "$(head -1 "$base2/layer.toml")" = "#:schema https://raw.githubusercontent.com/own/slice/v1.1.0/schema/idealkb.schema.json" ] || fail "the pin does not name its schema: $(head -1 "$base2/layer.toml")"
-[ "$(grep -c '^#:schema ' "$base2/layer.toml")" = 1 ] || fail "the schema line is not one"
+[ "$(grep -c '^#:schema ' "$base2/layer.toml")" = 0 ] || fail "a schema line was written for another pin file"
+fresh="$work/fresh"; mkdir -p "$fresh/knowledge-base"; printf 'source = "x/fsrc"\nversion = "0.0.1"\nown = []\n' > "$fresh/idealkb.toml"; printf 'base = "knowledge-base"\n' > "$fresh/tad.toml"
+$git -C "$fsrc" remote set-url origin https://example.org/own/slice.git
+sh "$here/bin/follow.sh" --source "$fsrc" "$fresh" 0.1.0 > /dev/null || fail "following a source off GitHub failed"
+[ "$(grep -c '^#:schema ' "$fresh/idealkb.toml")" = 0 ] || fail "a schema line was written for a source off GitHub"
