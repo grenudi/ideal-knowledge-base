@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.12.0...ikb-v0.12.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ikb:** an upstream item's --file may be a file, and nothing is made outside the repository ([#173](https://github.com/grenudi/ideal-knowledge-base/issues/173)) ([3d49686](https://github.com/grenudi/ideal-knowledge-base/commit/3d496868f1c1a751a7be6d5ca65993c01bd13a2c))
+
 ## [0.12.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.11.1...ikb-v0.12.0) (2026-12-09)
 
 
