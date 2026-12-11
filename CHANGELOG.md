@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.37.1...v0.38.0) (2026-12-11)
+
+
+### Features
+
+* an upstream item's --file is any path in the repository, never research/ ([#175](https://github.com/grenudi/ideal-knowledge-base/issues/175)) ([b1a2496](https://github.com/grenudi/ideal-knowledge-base/commit/b1a24966e5c99d56a81b4d7d3dba476ba0d11887))
+
 ## [0.37.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.37.0...v0.37.1) (2026-12-11)
 
 
