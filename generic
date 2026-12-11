@@ -1,6 +1,8 @@
 # What a knowledge base takes from ideal-knowledge-base, at the release its idealkb.toml names: the named
 # statements whole, and the part of AGENTS.md and of tables.toml between the lines idealkb:begin and
 # idealkb:end. bin/follow.sh lays them; a base keeps a file as its own by naming it in idealkb.toml.
+queries/.sql-formatter.json
+records/.sql-formatter.json
 queries/about.sql
 queries/abbr.sql
 queries/next.sql

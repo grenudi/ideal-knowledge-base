@@ -10,8 +10,8 @@ BUILT = $${CARGO_TARGET_DIR:-$(CURDIR)/target}/debug
 .PHONY: land-check
 land-check: $(TOOLS)/tad
 	tad check
-	tad canon
-	@test -z "$$(git status --porcelain)" || { git status --short; echo "data/ is not what tad writes: run tad canon, and commit"; exit 1; }
+	tad canon && tad fmt
+	@test -z "$$(git status --porcelain)" || { git status --short; echo "data/ or the .sql files are not what tad writes: run tad canon && tad fmt, and commit"; exit 1; }
 	cd ikb && cargo fmt --check
 	cd ikb && cargo clippy --all-targets --locked -- -D warnings
 	cd ikb && cargo test --locked
@@ -21,6 +21,8 @@ land-check: $(TOOLS)/tad
 	PATH="$(BUILT):$$PATH" sh bin/test-base-folder.sh
 	PATH="$(BUILT):$$PATH" sh bin/test-names.sh
 	PATH="$(BUILT):$$PATH" sh bin/test-compose.sh
+	# what ikb lays into a base is tad fmt's layout: a base's own tad fmt changes nothing
+	sh bin/test-fmt-laid.sh
 	# the life of a patch, recorded and read back, by the released ikb the pin names; in a release PR that release
 	# is not published yet, so the ikb built from this very tree stands in (it is the one that release publishes)
 	test -x $(TOOLS)/released/ikb || IKB_DEST=$(TOOLS)/released XDG_DATA_HOME=$(TOOLS)/share XDG_CONFIG_HOME=$(TOOLS)/config sh bin/install-ikb.sh || true
