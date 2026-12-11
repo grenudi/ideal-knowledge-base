@@ -49,12 +49,12 @@ contract! {
         ..Input::EMPTY
     };
 
-    /// Skip canon and render.
+    /// Skip canon (the name is from when tad also rendered pages; callers in every base pass it).
     SKIP_RENDER: bool = Input {
         key:     "skip_render",
         ty:      Type::Bool,
         arg:     Some(Arg::long("skip-render")),
-        summary: "Do not run tad canon and tad render after the record (run them once after several records)",
+        summary: "Do not run tad canon after the record (run it once after several records)",
         ..Input::EMPTY
     };
 }
@@ -126,27 +126,14 @@ fn run() -> Result<()> {
                 edit::remove(&tables, std::path::Path::new("data"), &call)?
             };
             if !call.skip_render {
-                for step in ["canon", "render"] {
-                    let o = Command::new("tad")
-                        .arg(step)
-                        .args(table_args(&tables))
-                        .output()?;
-                    if !o.status.success() {
-                        eprint!(
-                            "{}{}",
-                            String::from_utf8_lossy(&o.stdout),
-                            String::from_utf8_lossy(&o.stderr)
-                        );
-                        bail!("tad {step} failed after the change");
-                    }
-                }
+                canon(&tables, "change")?;
             }
             println!(
                 "{said}{}",
                 if call.skip_render {
-                    "; run tad canon && tad render once you have changed all"
+                    "; run tad canon once you have changed all"
                 } else {
-                    "; canon and render done"
+                    "; canon done"
                 }
             );
         }
@@ -401,23 +388,10 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
         .get_from_or_default(&resolved)
         .unwrap_or(false)
     {
-        for step in ["canon", "render"] {
-            let o = Command::new("tad")
-                .arg(step)
-                .args(table_args(tables))
-                .output()?;
-            if !o.status.success() {
-                eprint!(
-                    "{}{}",
-                    String::from_utf8_lossy(&o.stdout),
-                    String::from_utf8_lossy(&o.stderr)
-                );
-                bail!("tad {step} failed after the record");
-            }
-        }
-        said.push("canon and render done".into());
+        canon(tables, "record")?;
+        said.push("canon done".into());
     } else {
-        said.push("run tad canon && tad render once you have recorded all".into());
+        said.push("run tad canon once you have recorded all".into());
     }
     let id = get(&given, "id");
     println!(
@@ -479,9 +453,26 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
     Ok(t)
 }
 
-/// The `--tables` argument for tad's canon and render: given only when the caller named a declaration other than the
-/// default. With it tad does not read the base's tad.toml (so `pages = "on-demand"` would not be honoured); without
-/// it tad finds the base itself, as ikb has already.
+/// `tad canon` after a record or a change (WHAT names which, for its error): the data written back canonical. tad
+/// renders no pages any more (tad-engine decision 2026-12-11-tad-drops-render), so canon is the one step.
+fn canon(tables: &str, what: &str) -> Result<()> {
+    let o = Command::new("tad")
+        .arg("canon")
+        .args(table_args(tables))
+        .output()?;
+    if !o.status.success() {
+        eprint!(
+            "{}{}",
+            String::from_utf8_lossy(&o.stdout),
+            String::from_utf8_lossy(&o.stderr)
+        );
+        bail!("tad canon failed after the {what}");
+    }
+    Ok(())
+}
+
+/// The `--tables` argument for tad canon: given only when the caller named a declaration other than the default.
+/// Without it tad finds the base itself, as ikb has already.
 fn table_args(tables: &str) -> Vec<String> {
     if tables == "tables.toml" {
         Vec::new()

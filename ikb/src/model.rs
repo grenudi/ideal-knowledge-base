@@ -164,7 +164,7 @@ pub fn page(recs: &[Statement], queries: &[Statement]) -> String {
 Printed by `ikb page` from this base's records/*.sql and queries/*.sql, for people to browse and never kept in a file (it would drift); an agent runs `ikb --help` and then `ikb help RECORD`, which say the same, record by record. Add to this knowledge base with `ikb RECORD --option value ...`; you need nothing else - not SQL, not the layout of the files.\n\n\
 - A text option takes its text from a file with `@FILE`, or from standard input with `@-` (`--found @-`, once per call): long text and apostrophes need no quoting. `@@x` is the text `@x`.\n\
 - A record is checked before it is kept; a wrong call says what is wrong and what is accepted, and nothing is changed. A record of an id that exists replaces it.\n\
-- After a record `ikb` runs `tad canon` and `tad render` (`--skip-render` to batch several records and run them once), and says one line. Then land your change.\n\
+- After a record `ikb` runs `tad canon` (`--skip-render` to batch several records and run it once), and says one line. Then land your change.\n\
 - `--id` is made from the brief when you leave it out; `--date` is today; `--by` is `$OCOECO_BY`.\n\
 - `ikb help RECORD` is this section alone; `ikb man` is the man page.\n\n## Records\n\n"
     );

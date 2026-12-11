@@ -10,8 +10,8 @@ BUILT = $${CARGO_TARGET_DIR:-$(CURDIR)/target}/debug
 .PHONY: land-check
 land-check: $(TOOLS)/tad
 	tad check
-	tad canon && tad render
-	@test -z "$$(git status --porcelain)" || { git status --short; echo "data/ or docs/ is not what tad writes: run tad canon && tad render, and commit"; exit 1; }
+	tad canon
+	@test -z "$$(git status --porcelain)" || { git status --short; echo "data/ is not what tad writes: run tad canon, and commit"; exit 1; }
 	cd ikb && cargo fmt --check
 	cd ikb && cargo clippy --all-targets --locked -- -D warnings
 	cd ikb && cargo test --locked
