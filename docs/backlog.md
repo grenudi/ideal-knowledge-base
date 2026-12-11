@@ -815,10 +815,10 @@ Rank
 ### upstream-item's --file takes any path in the repository, a file or a folder
 
 Status
-: in-progress
+: done
 
 Note
-: The record refused a file outside upstream/ and ikb made every --file a folder, so a contributing base (grenudi/contributing-kunzisoft-keepassdx, actions-taken/N-name.md) had its item's file set by hand. Fix in the record and ikb; then redo keepassdx-comments-r1 through the record.
+: ikb 0.12.1 (#173) keeps an existing --file as a file and refuses research/, absolute paths and .. before making anything; the record then takes any path in the repository (this change, with bin/test-upstream.sh). keepassdx-comments-r1 is set through the record in grenudi/contributing-kunzisoft-keepassdx once it follows this release.
 
 About
 : ikb

@@ -37,5 +37,15 @@ expect "upstreaming --upstream sxmo" "landed,landed,UPSTREAM"
 out=$(tad q carried --format csv); [ "$(printf '%s\n' "$out" | wc -l)" -le 1 ] || { echo "a landed item is still carried: $out"; exit 1; }
 refuse "upstream-state --id nowhere --state sent"
 refuse "upstream-item --id elsewhere --upstream sxmo --title x --form patch --from-work send-it --file research/x"
+refuse "upstream-item --id dotted --upstream sxmo --title x --form patch --from-work send-it --file ./research/y"
+refuse "upstream-item --id bare --upstream sxmo --title x --form patch --from-work send-it --file research"
+[ ! -e research/x ] && [ ! -e research/y ] || { echo "a refused --file under research/ left a folder"; exit 1; }
+refuse "upstream-item --id outside --upstream sxmo --title x --form patch --from-work send-it --file ../ikb-test-outside-x"
+refuse "upstream-item --id absolute --upstream sxmo --title x --form patch --from-work send-it --file /tmp/x"
+[ ! -e ../ikb-test-outside-x ] || { echo "a refused --file ../ikb-test-outside-x made a folder outside the repository"; exit 1; }
+mkdir actions-taken && printf 'drafts\n' > actions-taken/1-first-round.md
+ik upstream-item --id own-place --upstream sxmo --title "a round of drafts in the base's own folder" --form information --from-work send-it --file actions-taken/1-first-round.md
+expect "row --id own-place" "actions-taken/1-first-round.md"
+[ -f actions-taken/1-first-round.md ] || { echo "an existing --file was turned into something else"; exit 1; }
 ik upstream-item --id inplace --upstream sxmo --title "kept under upstream" --form patch --from-work send-it --file auto
 say "the life of a patch reads back: sent, reviewed, accepted, landed, dropped from the fork"
