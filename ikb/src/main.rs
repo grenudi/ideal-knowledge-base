@@ -337,11 +337,31 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
             };
         }
         if let Some(m) = get(&given, name) {
-            let dir = root.join(&m);
-            if dir.is_file() {
-                bail!("--{name} {m} is a file; it names a folder to put the {what} in");
+            let path = std::path::Path::new(&m);
+            if path.is_absolute()
+                || path
+                    .components()
+                    .any(|c| c == std::path::Component::ParentDir)
+            {
+                bail!("--{name} {m} is not a path in this repository: name it from the repository's root, without ..");
             }
-            std::fs::create_dir_all(&dir)?;
+            // research keeps only the material behind an item, never the item: refused before anything is made
+            let first = path
+                .components()
+                .find(|c| *c != std::path::Component::CurDir);
+            if name == "file" && first == Some(std::path::Component::Normal("research".as_ref())) {
+                bail!("--file {m} is under research/: an outgoing series, its cover letter, send notes or drafts go in upstream/DESTINATION/ITEM/ (--file auto) or the base's own place for them; research keeps only the material behind it");
+            }
+            let place = root.join(path);
+            // an upstream item may be one file the base already keeps (a contributing base's round of drafts)
+            if place.is_file() {
+                if name == "material" {
+                    bail!("--{name} {m} is a file; it names a folder to put the {what} in");
+                }
+                said.push(format!("{name} {m}"));
+                continue;
+            }
+            std::fs::create_dir_all(&place)?;
             said.push(format!("{name} folder {m}"));
         }
     }
