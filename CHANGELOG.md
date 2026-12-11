@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.38.1...v0.39.0) (2026-12-11)
+
+
+### Features
+
+* bases lay out their .sql with tad fmt; ikb's come laid out (tad 0.17.0) ([#180](https://github.com/grenudi/ideal-knowledge-base/issues/180)) ([42c5c40](https://github.com/grenudi/ideal-knowledge-base/commit/42c5c4002d99ad1132e5f200c4bce947fb85e5e3))
+
 ## [0.38.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.38.0...v0.38.1) (2026-12-11)
 
 
