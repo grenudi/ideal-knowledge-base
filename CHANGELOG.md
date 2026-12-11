@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.38.0...v0.38.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ikb:** stop calling tad render; ikb's committed table pages go ([#177](https://github.com/grenudi/ideal-knowledge-base/issues/177)) ([0c460d5](https://github.com/grenudi/ideal-knowledge-base/commit/0c460d54cf658de4cbbd144de80b9346c744eae1))
+
 ## [0.38.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.37.1...v0.38.0) (2026-12-11)
 
 
