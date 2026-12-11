@@ -809,3 +809,22 @@ Proof
 
 Rank
 : 1
+
+
+<a id="upstream-item-file-path"></a>
+### upstream-item's --file takes any path in the repository, a file or a folder
+
+Status
+: in-progress
+
+Note
+: The record refused a file outside upstream/ and ikb made every --file a folder, so a contributing base (grenudi/contributing-kunzisoft-keepassdx, actions-taken/N-name.md) had its item's file set by hand. Fix in the record and ikb; then redo keepassdx-comments-r1 through the record.
+
+About
+: ikb
+
+Opened
+: 2026-12-11
+
+Needs
+: build

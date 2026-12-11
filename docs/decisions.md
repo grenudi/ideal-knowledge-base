@@ -860,3 +860,31 @@ Scope
 
 Tracked by
 : base-in-a-folder
+
+
+<a id="2026-12-11-upstream-item-file-any-repo-path"></a>
+### 2026-12-11-upstream-item-file-any-repo-path
+
+Date
+: 2026-12-11
+
+Brief
+: An upstream item's --file is any path in the repository, a file or a folder; only research/, absolute paths and .. are refused
+
+Decision
+: The upstream-item record accepts a --file anywhere in the base's repository, a file or a folder; --file auto still makes upstream/UPSTREAM/ID/. It refuses research/ (what #103 meant to keep out), an absolute path and one with .. ; ikb refuses the same before it makes a folder, and keeps an existing file as a file instead of refusing it.
+
+Why
+: The refusal of #103 (2026-11-20) was written to keep an outgoing series out of research/; 'under upstream/' was the narrowest way to say it, not a need. A base whose whole repository is contributions to one upstream (grenudi/contributing-kunzisoft-keepassdx keeps each round's drafts in actions-taken/N-NAME.md) had its item keepassdx-comments-r1's file set by hand, outside the record. ikb also turned every --file into a folder, and made it before the record's refusal - a refused ../x left a folder outside the repository.
+
+Rejected
+: A base naming its items' folder (a key in idealkb.toml or tables.toml): one more setting every base keeps and the pin job carries, for a rule whose only aim is 'not research/'; a contributing base would set it once and nothing would read it again. Keeping upstream/ and moving the KeePassDX drafts there: the author chose actions-taken/ for the people who read that repository (its #3). Leaving the hand edit: the record exists so no row is edited by hand.
+
+About
+: ikb
+
+Scope
+: ikb, the upstream-item record, every base following idealkb
+
+Tracked by
+: upstream-item-file-path
