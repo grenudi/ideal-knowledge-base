@@ -47,7 +47,7 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	done
 	[ "$asked" = 1 ] || { echo "$r: $sname $latest not laid - the base needs what the release asks of its own tables first" >&2; return 1; }
 	if ! sh "$here/bin/check-own.sh" "$wt" >> "$said" 2>&1; then own=1; fi
-	tad canon >/dev/null && tad render >/dev/null
+	tad canon >/dev/null
 	git add -A
 	git -c user.name="${GIT_NAME:-idealkb update-pins}" -c user.email="${GIT_EMAIL:-agent@creation-guidelines}" \
 		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")"

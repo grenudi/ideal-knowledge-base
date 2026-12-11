@@ -24,7 +24,7 @@ What it adds to a bare tad database:
   and the rule: never read `data/` to answer. `CLAUDE.md` is `@AGENTS.md`.
 
 Why, and what was weighed: ask this base itself - `tad q about` lists its concepts, `tad q about --subject
-follow-by-pin` gives everything known of one. Its pages are in [`docs/`](docs/index.md).
+follow-by-pin` gives everything known of one.
 
 ## Starting a base
 
@@ -48,7 +48,7 @@ land it: the diff is the signal to send that change here, or to name the file `o
 
 ## Working on this repository
 
-Records go through the named records (`tad statements`), then `tad canon && tad render`; every change gets
+Records go through the named records (`tad statements`), then `tad canon`; every change gets
 its own branch and lands through its checks. Commits follow Conventional Commits; release-please makes the
 releases bases pin.
 
