@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.3](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.12.2...ikb-v0.12.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ikb:** compose says when the base declares no composed_pages, and why ([#185](https://github.com/grenudi/ideal-knowledge-base/issues/185)) ([7d95266](https://github.com/grenudi/ideal-knowledge-base/commit/7d952660143b8b75676c8b2a59d0da5a3f7fb804))
+
 ## [0.12.2](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.12.1...ikb-v0.12.2) (2026-12-11)
 
 
