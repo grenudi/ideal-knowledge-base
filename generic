@@ -22,6 +22,7 @@ records/composed-page.sql
 queries/unanswered.sql
 data/kinds.json
 data/thing_questions.json
+.gitattributes
 AGENTS.md
 tables.toml
 bin/install-ikb.sh
