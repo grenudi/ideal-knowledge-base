@@ -30,4 +30,10 @@ echo hand >> docs/composed/hello.md
 ikb compose --check >/dev/null 2>&1 && fail "a hand-edited page passed the check"
 ikb compose >/dev/null
 ikb compose --check >/dev/null || fail "compose did not restore the page"
+# a base whose tables.toml does not declare composed_pages (a bare tad init base, as one that keeps tables.toml as
+# its own and so is never laid idealkb's part) is told so and what to do, not tad's catalog error
+bare="$work/bare"; mkdir -p "$bare" && (cd "$bare" && tad init . >/dev/null)
+said=$(cd "$bare" && ikb compose --check 2>&1) && fail "compose passed on a base without composed_pages"
+printf '%s\n' "$said" | grep -q "declares no table composed_pages" || fail "compose did not name the missing table: $said"
+printf '%s\n' "$said" | grep -q "Take tables.toml out of own" || fail "compose did not say what to do: $said"
 echo "test-compose: ok"

@@ -15,7 +15,7 @@ pub struct Call {
     pub skip_render: bool,
 }
 
-fn declaration(tables: &str) -> Result<tad::Declaration> {
+pub(crate) fn declaration(tables: &str) -> Result<tad::Declaration> {
     toml::from_str(&std::fs::read_to_string(tables).with_context(|| format!("reading {tables}"))?)
         .with_context(|| format!("{tables} is not a declaration"))
 }
