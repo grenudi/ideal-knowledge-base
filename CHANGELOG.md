@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.2...v0.42.0) (2026-12-23)
+
+
+### Features
+
+* pin rounds file a base that keeps refusing, lay a glimpse and re-render where asked ([#199](https://github.com/grenudi/ideal-knowledge-base/issues/199)) ([c1d2328](https://github.com/grenudi/ideal-knowledge-base/commit/c1d232827c1da0ae95d33a15b6da6b43fdea9678))
+
 ## [0.41.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.1...v0.41.2) (2026-12-23)
 
 
