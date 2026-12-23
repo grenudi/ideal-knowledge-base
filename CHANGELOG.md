@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.43.0...v0.43.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* the pin round no longer switches land's stale-tree guard off ([#205](https://github.com/grenudi/ideal-knowledge-base/issues/205)) ([5f2aa0b](https://github.com/grenudi/ideal-knowledge-base/commit/5f2aa0ba056afdfacba62c6cd4630d5930901086))
+
 ## [0.43.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.42.1...v0.43.0) (2026-12-23)
 
 
