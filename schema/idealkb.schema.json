@@ -4,6 +4,14 @@
   "description": "idealkb.toml: which release of ideal-knowledge-base a base follows, and which generic files it keeps as its own.",
   "type": "object",
   "properties": {
+    "machine": {
+      "description": "The records this base keeps for machines (a feed, a derivation, a filing from a script): ikb runs them like\nany other but leaves them out of the help, the man page and the page.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
     "own": {
       "description": "Generic files this base keeps as its own: the pin job and follow leave them as they are.",
       "type": "array",
@@ -23,6 +31,14 @@
       "description": "The release followed, MAJOR.MINOR.PATCH without the v.",
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "why": {
+      "description": "Why each own file is kept: \"FILE\" = \"the reason\" or \"FILE\" = \"upstream:ITEM\" (bin/check-own.sh reads it).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
     }
   },
   "additionalProperties": false,
