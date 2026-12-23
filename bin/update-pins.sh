@@ -75,9 +75,8 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 			--body "$(printf 'This base had its own change to a file of %s. The diff shows it as the release has it; nothing was landed.\n\nSend the change upstream, or name the file in own in %s, then land this.\n\n%s\n' "$sname" "$pinname" "$(head -c 40000 "$said" | sed 's/^/    /')$(if [ "$(wc -c < "$said")" -gt 40000 ]; then printf '\n(cut at 40000 bytes: the commit has it whole)'; fi)")" >/dev/null
 		echo "$r: $sname $latest laid, but this base changed a followed file - left as a pull request"
 	else
-		# replacing the followed part takes out lines the last pin laid, so land's guard on that is off here
 		# a check GitHub leaves running holds land for hours: the round bounds each base and says which one it stopped on
-		rc=0; LAND_REVERT_OK=1 timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual > "$said.land" 2>&1 || rc=$?
+		rc=0; timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual > "$said.land" 2>&1 || rc=$?
 		case $rc in
 		0) echo "$r: $sname ${pin:-none} -> $latest, landed" ;;
 		124) echo "$r: $sname $latest did not land within ${PINS_LAND_SECONDS:-1500} s (a check still running?); left on build/$sname-$latest, the round goes on" >&2; return 1 ;;
