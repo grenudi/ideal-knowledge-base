@@ -62,10 +62,14 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 		gh pr create -R "$r" --head "build/$sname-$latest" --title "build: $sname $latest - this base changed a followed file" \
 			--body "$(printf 'This base had its own change to a file of %s. The diff shows it as the release has it; nothing was landed.\n\nSend the change upstream, or name the file in own in %s, then land this.\n\n%s\n' "$sname" "$pinname" "$(head -c 40000 "$said" | sed 's/^/    /')$(if [ "$(wc -c < "$said")" -gt 40000 ]; then printf '\n(cut at 40000 bytes: the commit has it whole)'; fi)")" >/dev/null
 		echo "$r: $sname $latest laid, but this base changed a followed file - left as a pull request"
-	elif land --no-manual >/dev/null 2>&1; then
-		echo "$r: $sname ${pin:-none} -> $latest, landed"
 	else
-		echo "$r: $sname $latest refused by its checks; left on build/$sname-$latest" >&2; return 1
+		# a check GitHub leaves running holds land for hours: the round bounds each base and says which one it stopped on
+		rc=0; timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual >/dev/null 2>&1 || rc=$?
+		case $rc in
+		0) echo "$r: $sname ${pin:-none} -> $latest, landed" ;;
+		124) echo "$r: $sname $latest did not land within ${PINS_LAND_SECONDS:-1500} s (a check still running?); left on build/$sname-$latest, the round goes on" >&2; return 1 ;;
+		*) echo "$r: $sname $latest refused by its checks; left on build/$sname-$latest" >&2; return 1 ;;
+		esac
 	fi
 	rm -f "$said"
 }
