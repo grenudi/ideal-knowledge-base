@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.40.1...v0.40.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* hardware.about's rule is the base's; idealkb.toml's schema names machine ([#187](https://github.com/grenudi/ideal-knowledge-base/issues/187)) ([d7733a5](https://github.com/grenudi/ideal-knowledge-base/commit/d7733a573c4504c27862d81f5edec2065fcd81ee))
+
 ## [0.40.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.40.0...v0.40.1) (2026-12-23)
 
 
