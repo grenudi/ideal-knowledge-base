@@ -21,6 +21,7 @@ land-check: $(TOOLS)/tad
 	PATH="$(BUILT):$$PATH" sh bin/test-base-folder.sh
 	PATH="$(BUILT):$$PATH" sh bin/test-names.sh
 	PATH="$(BUILT):$$PATH" sh bin/test-compose.sh
+	PATH="$(BUILT):$$PATH" sh bin/test-backlog-free.sh
 	# what a hardware row is about is the base's to say: the marked part does not narrow it
 	PATH="$(BUILT):$$PATH" sh bin/test-hardware-about.sh
 	# what ikb lays into a base is tad fmt's layout: a base's own tad fmt changes nothing

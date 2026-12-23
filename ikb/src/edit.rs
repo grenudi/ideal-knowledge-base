@@ -195,7 +195,11 @@ pub fn set(tables: &str, data: &Path, call: &Call) -> Result<String> {
                 call.table
             );
         }
-        if !field.allowed.is_empty() && !field.allowed.contains(v) {
+        // an empty value empties a field that may be empty; only a required field refuses it
+        if v.is_empty() && field.required {
+            bail!("{f} of {} is required; it cannot be emptied", call.table);
+        }
+        if !v.is_empty() && !field.allowed.is_empty() && !field.allowed.contains(v) {
             bail!(
                 "{f} of {} is one of: {} - not '{v}'",
                 call.table,
