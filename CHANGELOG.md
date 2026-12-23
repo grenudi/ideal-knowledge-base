@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.44.0...v0.45.0) (2026-12-23)
+
+
+### Features
+
+* composed pages are marked generated, so land settles a conflict in one ([#209](https://github.com/grenudi/ideal-knowledge-base/issues/209)) ([fc0ec53](https://github.com/grenudi/ideal-knowledge-base/commit/fc0ec53f70fc5c5b44721425d6b404c015f32ed9))
+
 ## [0.44.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.43.1...v0.44.0) (2026-12-23)
 
 
