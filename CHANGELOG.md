@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.40.2...v0.41.0) (2026-12-23)
+
+
+### Features
+
+* a wait names its kind; tad q author-waits lists the waits with age ([#191](https://github.com/grenudi/ideal-knowledge-base/issues/191)) ([b0c13a8](https://github.com/grenudi/ideal-knowledge-base/commit/b0c13a8d642429da68a1aad5d8115eb49187eaa3))
+
 ## [0.40.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.40.1...v0.40.2) (2026-12-23)
 
 
