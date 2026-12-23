@@ -18,7 +18,7 @@ ik backlog --id done-one --title "already done" --status done
 ik backlog --id open-one --title "still open" --status open
 ik backlog --id gone-one --title "to be taken away" --status open
 ik backlog --id free --title "waits on nothing" --needs phone --rank 2
-ik backlog --id outside --title "waits on the author" --waits "the author's word" --needs phone --rank 1
+ik backlog --id outside --title "waits on the author" --waits "the author's word" --waits-kind direction --needs phone --rank 1
 ik backlog --id after-done --title "blocked by a done item" --blocked-by done-one --needs phone --rank 3
 ik backlog --id after-open --title "blocked by an open item" --blocked-by open-one --needs phone --rank 4
 ik backlog --id after-gone --title "blocked by an item taken away" --blocked-by gone-one --needs phone --rank 5
