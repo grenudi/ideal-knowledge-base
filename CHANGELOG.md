@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.1...v0.41.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* update-pins bounds each base's land and names the base it stopped on ([#197](https://github.com/grenudi/ideal-knowledge-base/issues/197)) ([3115093](https://github.com/grenudi/ideal-knowledge-base/commit/31150935a0f26ca0bd4cedace291e383f47bd7ce))
+
 ## [0.41.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.0...v0.41.1) (2026-12-23)
 
 
