@@ -61,8 +61,12 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 		tad canon >/dev/null
 	fi
 	git add -A
+	# the files this pin takes lines or the whole file out of, named in the commit as land asks: exactly the followed
+	# files (the release's generic list, its removals and its pin file) that the staged change modifies or deletes -
+	# computed from the change, never from what land complained about; a refusal on any other file stays a refusal
+	takes=$(sh "$here/bin/pin-takes-out.sh" "$src" "$latest" "$pinname")
 	git -c user.name="${GIT_NAME:-idealkb update-pins}" -c user.email="${GIT_EMAIL:-agent@creation-guidelines}" \
-		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")" ${glimpse:+-m "Glimpse: $glimpse"}
+		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")" ${takes:+-m "$takes"} ${glimpse:+-m "Glimpse: $glimpse"}
 	if [ "$own" = 1 ]; then
 		# the base's own change to a followed file goes up to the source as a pull request there, as the base had it
 		for f in $(sed -n 's/^\(.*\): the base \(changed its generic part\|had its own version\) .*$/\1/p' "$said" | sort -u); do
