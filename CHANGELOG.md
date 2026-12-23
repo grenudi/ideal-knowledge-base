@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.42.0...v0.42.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* a pin move may take out the lines the last pin laid ([#201](https://github.com/grenudi/ideal-knowledge-base/issues/201)) ([d931f0f](https://github.com/grenudi/ideal-knowledge-base/commit/d931f0f9a216edbcd29f4032a72f3ee447e1b36b))
+
 ## [0.42.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.2...v0.42.0) (2026-12-23)
 
 
