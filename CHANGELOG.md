@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.43.1...v0.44.0) (2026-12-23)
+
+
+### Features
+
+* a pin names the followed files it takes out, as land asks; a test holds it ([#207](https://github.com/grenudi/ideal-knowledge-base/issues/207)) ([4ac31c4](https://github.com/grenudi/ideal-knowledge-base/commit/4ac31c439ac5256ddfe052b54e3a7db372c72ee3))
+
 ## [0.43.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.43.0...v0.43.1) (2026-12-23)
 
 
