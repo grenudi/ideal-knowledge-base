@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.42.1...v0.43.0) (2026-12-23)
+
+
+### Features
+
+* ikb backlog-free frees an item of its wait; ikb set empties a field that may be empty ([#203](https://github.com/grenudi/ideal-knowledge-base/issues/203)) ([316b48f](https://github.com/grenudi/ideal-knowledge-base/commit/316b48f052ae0f34acea2eaf419d2b85531a87d9))
+
 ## [0.42.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.42.0...v0.42.1) (2026-12-23)
 
 
