@@ -34,6 +34,7 @@ land-check: $(TOOLS)/tad
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-ready.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-turns.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-things.sh
+	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-author-waits.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-follow.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-own.sh
 	PATH="$(CURDIR)/.stand-in:$(TOOLS)/released:$$PATH" sh bin/test-send-up.sh
