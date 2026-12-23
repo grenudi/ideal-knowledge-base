@@ -39,6 +39,7 @@ queries/upstreaming.sql
 queries/upstreaming-counts.sql
 queries/decided.sql
 queries/ready.sql
+queries/author-waits.sql
 records/hardware.sql
 records/hardware-status.sql
 queries/hardware.sql
