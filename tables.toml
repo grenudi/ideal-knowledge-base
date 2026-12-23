@@ -644,10 +644,6 @@ name = "checked_on"
 type = "date"
 required = true
 
-[[rules.references]]
-field = "hardware.about"
-to = ["backlog"]
-
 
 # What a thing is and what it answers (one-research: seven kinds of thing, eleven questions each owes). kinds and
 # thing_questions are this release's rows, laid with it (data/kinds.json, data/thing_questions.json): one list,
@@ -839,6 +835,10 @@ to = ["concepts", "backlog"]
 [[rules.references]]
 field = "things.about"
 to = ["concepts", "backlog"]
+
+[[rules.references]]
+field = "hardware.about"
+to = ["backlog"]
 
 [[rules.references]]
 field = "thing_answers.to"

@@ -13,7 +13,6 @@ mod compose;
 mod edit;
 mod model;
 mod name;
-#[cfg(test)]
 mod pin;
 mod text;
 
@@ -100,7 +99,7 @@ fn run() -> Result<()> {
     let tables = flag_value(&args, "tables").unwrap_or_else(|| "tables.toml".into());
     let root = tad::statements::root_of(Path::new(&tables));
     let all = model::load(&root)?;
-    let hidden = model::machine(&root);
+    let hidden = model::machine(&root)?;
     let shown: Vec<Statement> = all
         .iter()
         .filter(|s| !hidden.contains(&s.name))

@@ -1,7 +1,7 @@
 //! The contract of a knowledge base's records, built at run time from the headers of its records/*.sql:
 //! one subcommand per record, one option per header parameter. tad reads the headers (tad::statements);
 //! nothing here parses SQL. The same records feed the checking of a call, the help, the man page and the page.
-use anyhow::Result;
+use anyhow::{Context, Result};
 use argenv::{ArgBinding, EnvBinding, Record};
 use std::path::Path;
 use tad::statements::{self, Kind, Param, Statement};
@@ -201,18 +201,18 @@ Printed by `ikb page` from this base's records/*.sql and queries/*.sql, for peop
 }
 
 /// The records a base keeps for machines (a feed, a derivation, a filing from a script): idealkb.toml's
-/// `machine = [...]`. They run like any other but are left out of the help, the man page and the page.
-pub fn machine(root: &Path) -> Vec<String> {
-    std::fs::read_to_string(root.join("idealkb.toml"))
-        .ok()
-        .and_then(|t| t.parse::<toml::Table>().ok())
-        .and_then(|t| t.get("machine").and_then(|m| m.as_array().cloned()))
-        .map(|a| {
-            a.iter()
-                .filter_map(|v| v.as_str().map(str::to_string))
-                .collect()
-        })
-        .unwrap_or_default()
+/// `machine = [...]`. They run like any other but are left out of the help, the man page and the page. A base
+/// with no pin has none; a pin that does not read is an error naming it, never an empty list.
+pub fn machine(root: &Path) -> Result<Vec<String>> {
+    let path = root.join("idealkb.toml");
+    let text = match std::fs::read_to_string(&path) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(e).with_context(|| format!("reading {}", path.display())),
+    };
+    let pin: crate::pin::IdealkbToml = toml::from_str(&text)
+        .with_context(|| format!("{} is not a pin ikb reads", path.display()))?;
+    Ok(pin.machine)
 }
 
 #[cfg(test)]
@@ -228,6 +228,29 @@ mod tests {
         )
         .unwrap();
         d
+    }
+
+    #[test]
+    fn the_records_a_pin_keeps_for_machines() {
+        let d = std::env::temp_dir().join(format!("ikb-test-machine-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let pin = d.join("idealkb.toml");
+        let _ = std::fs::remove_file(&pin);
+        assert!(
+            machine(&d).unwrap().is_empty(),
+            "a base with no pin keeps none"
+        );
+        // a real pin, with own, machine and [why] (captured from google-walleye-lab, as in pin.rs)
+        std::fs::write(
+            &pin,
+            include_str!("fixtures/google-walleye-lab-idealkb.toml"),
+        )
+        .unwrap();
+        assert_eq!(machine(&d).unwrap(), ["test-run"]);
+        std::fs::write(&pin, "version = \"0.40.1\"\nmachin = [\"test-run\"]\n").unwrap();
+        let e = machine(&d).unwrap_err().to_string();
+        assert!(e.contains("idealkb.toml is not a pin ikb reads"), "{e}");
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]
