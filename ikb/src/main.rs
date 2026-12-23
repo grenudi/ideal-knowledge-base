@@ -154,7 +154,7 @@ fn run() -> Result<()> {
         }
         "compose" => {
             let check = args.iter().any(|a| a == "--check");
-            let off = compose::run(check)?;
+            let off = compose::run(check, &tables)?;
             if check {
                 if !off.is_empty() {
                     bail!(

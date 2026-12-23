@@ -28,6 +28,24 @@ fn tad(args: &[&str]) -> Result<String> {
     Ok(String::from_utf8_lossy(&o.stdout).into_owned())
 }
 
+/// composed_pages is idealkb's table, in the part of tables.toml between idealkb:begin and idealkb:end. A base that
+/// names tables.toml in idealkb.toml's `own` is not laid that part, so a release's later tables never reach it -
+/// said here, from the declaration, before tad is asked of a table it does not have.
+fn declared(tables: &str) -> Result<()> {
+    if crate::edit::declaration(tables)?
+        .tables
+        .contains_key("composed_pages")
+    {
+        return Ok(());
+    }
+    bail!(
+        "{tables} declares no table composed_pages, so there are no composed pages to write. It is idealkb's table, \
+         in its part of tables.toml between idealkb:begin and idealkb:end. When idealkb.toml's own names tables.toml, \
+         the follow lays none of that part, and the release's later tables (composed_pages, turns, hardware) never \
+         arrive. Take tables.toml out of own: the base's lines outside the markers are kept."
+    )
+}
+
 /// The rows of composed_pages, from `tad sql ... --format json`.
 pub fn pages() -> Result<Vec<Page>> {
     let json = tad(&[
@@ -82,7 +100,8 @@ fn written(p: &Page) -> Result<String> {
 
 /// Write every page (or, with `check`, compare). Returns the pages that were not what their query writes:
 /// changed when writing, differing or missing when checking.
-pub fn run(check: bool) -> Result<Vec<String>> {
+pub fn run(check: bool, tables: &str) -> Result<Vec<String>> {
+    declared(tables)?;
     let mut off = Vec::new();
     for p in pages()? {
         let want = written(&p)?;
