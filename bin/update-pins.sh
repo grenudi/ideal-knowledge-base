@@ -48,9 +48,21 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	[ "$asked" = 1 ] || { echo "$r: $sname $latest not laid - the base needs what the release asks of its own tables first" >&2; return 1; }
 	if ! sh "$here/bin/check-own.sh" "$wt" >> "$said" 2>&1; then own=1; fi
 	tad canon >/dev/null
+	# a base that commits its rendered pages under its own `make render` and its own pinned tad gets them re-rendered
+	if [ -f "$wt/Makefile" ] && grep -q '^render:' "$wt/Makefile" && [ -f "$wt/bin/install-tad.sh" ]; then
+		bt="$scratch/tad-$(basename "$r")"; mkdir -p "$bt"
+		if TAD_DEST="$bt" sh "$wt/bin/install-tad.sh" >/dev/null 2>&1 && PATH="$bt:$PATH" tad engine >/dev/null 2>&1 &&
+			PATH="$bt:$PATH" make -s -C "$wt" canon render >/dev/null 2>&1; then :; else echo "$r: its own make render did not run - its pages may be stale" >> "$said"; fi
+	fi
+	# a base that keeps glimpses (oco.toml names its glimpses file) lands only a change that carries one
+	glimpse=""
+	if grep -q '^glimpses = ' "$wt/oco.toml" 2>/dev/null && command -v ocoeco >/dev/null 2>&1; then
+		glimpse=$(ocoeco glimpse --dir "$wt" --kind build --by "idealkb update-pins" "$sname $latest: the pin moved" | sed -n 's#^added glimpses/##p')
+		tad canon >/dev/null
+	fi
 	git add -A
 	git -c user.name="${GIT_NAME:-idealkb update-pins}" -c user.email="${GIT_EMAIL:-agent@creation-guidelines}" \
-		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")"
+		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")" ${glimpse:+-m "Glimpse: $glimpse"}
 	if [ "$own" = 1 ]; then
 		# the base's own change to a followed file goes up to the source as a pull request there, as the base had it
 		for f in $(sed -n 's/^\(.*\): the base \(changed its generic part\|had its own version\) .*$/\1/p' "$said" | sort -u); do
@@ -64,14 +76,28 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 		echo "$r: $sname $latest laid, but this base changed a followed file - left as a pull request"
 	else
 		# a check GitHub leaves running holds land for hours: the round bounds each base and says which one it stopped on
-		rc=0; timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual >/dev/null 2>&1 || rc=$?
+		rc=0; timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual > "$said.land" 2>&1 || rc=$?
 		case $rc in
 		0) echo "$r: $sname ${pin:-none} -> $latest, landed" ;;
 		124) echo "$r: $sname $latest did not land within ${PINS_LAND_SECONDS:-1500} s (a check still running?); left on build/$sname-$latest, the round goes on" >&2; return 1 ;;
-		*) echo "$r: $sname $latest refused by its checks; left on build/$sname-$latest" >&2; return 1 ;;
+		*) echo "$r: $sname $latest refused by its checks ($(tail -n 1 "$said.land" | cut -c1-200)); left on build/$sname-$latest" >&2; return 1 ;;
 		esac
 	fi
-	rm -f "$said"
+	rm -f "$said" "$said.land"
+}
+# What the rounds remember: per base, the release it last refused and how many rounds running. A base that refuses the
+# same release PINS_FILE_AFTER rounds (default 3) becomes one open item (bin/file-pin-failure.sh), once; a round that
+# takes the base - or is current - forgets it.
+state=${PINS_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/idealkb-update-pins}
+note_round() { # note_round BASE RELEASE RC REASON
+	f="$state/$(echo "$1" | tr / -)"
+	if [ "$3" = 0 ]; then rm -f "$f"; return 0; fi
+	mkdir -p "$state"
+	n=1; [ "$(sed -n 1p "$f" 2>/dev/null)" = "$2" ] && n=$(( $(sed -n 2p "$f") + 1 ))
+	printf '%s\n%s\n%s\n' "$2" "$n" "$(sed -n 3p "$f" 2>/dev/null)" > "$f"
+	if [ "$n" -ge "${PINS_FILE_AFTER:-3}" ] && [ -z "$(sed -n 3p "$f")" ]; then
+		if sh "$here/bin/file-pin-failure.sh" "$1" "$2" "$n" "$4" >&2; then printf '%s\n%s\nfiled\n' "$2" "$n" > "$f"; fi
+	fi
 }
 # every source at its latest release, extracted, to check that no file has two sources
 owners="$scratch/owners"; mkdir -p "$owners"; n=0; list=""
@@ -96,7 +122,10 @@ for src in $(sources_dirs); do
 	for r in $repos; do
 		# a base named on the command line is followed for every source it pins
 		if [ -n "$only" ] && ! git -C "$HOME/Projects/$r" show "origin/main:$pinname" >/dev/null 2>&1; then continue; fi
-		follow_one "$src" "$sname" "$latest" "$pinname" "$r" || failed=1
+		rc=0; follow_one "$src" "$sname" "$latest" "$pinname" "$r" 2> "$scratch/err" || rc=$?
+		cat "$scratch/err" >&2
+		if [ "$rc" != 0 ]; then failed=1; fi
+		note_round "$r" "$latest" "$rc" "$(tail -n 2 "$scratch/err" | tr '\n' ' ')"
 		cd "$here"
 		git -C "$HOME/Projects/$r" worktree remove --force "$scratch/$(echo "$r" | tr / -)-$sname" 2>/dev/null || true
 	done

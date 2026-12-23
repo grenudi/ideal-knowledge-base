@@ -25,6 +25,7 @@ land-check: $(TOOLS)/tad
 	PATH="$(BUILT):$$PATH" sh bin/test-hardware-about.sh
 	# what ikb lays into a base is tad fmt's layout: a base's own tad fmt changes nothing
 	sh bin/test-fmt-laid.sh
+	sh bin/test-pin-failures.sh
 	# the life of a patch, recorded and read back, by the released ikb the pin names; in a release PR that release
 	# is not published yet, so the ikb built from this very tree stands in (it is the one that release publishes)
 	test -x $(TOOLS)/released/ikb || IKB_DEST=$(TOOLS)/released XDG_DATA_HOME=$(TOOLS)/share XDG_CONFIG_HOME=$(TOOLS)/config sh bin/install-ikb.sh || true
