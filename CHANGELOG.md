@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.1...v0.45.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* follow refuses a generic path that is absolute or climbs out with .. ([#213](https://github.com/grenudi/ideal-knowledge-base/issues/213)) ([066aeb2](https://github.com/grenudi/ideal-knowledge-base/commit/066aeb21621151d1dd48623309716df6db4655e7))
+
 ## [0.45.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.0...v0.45.1) (2026-12-23)
 
 
