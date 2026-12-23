@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.39.0...v0.40.0) (2026-12-23)
+
+
+### Features
+
+* a composed page may be README.md; one-overview follows ([#183](https://github.com/grenudi/ideal-knowledge-base/issues/183)) ([8934014](https://github.com/grenudi/ideal-knowledge-base/commit/893401429801487c5fe0b26cd01f40858f6f06ac))
+
 ## [0.39.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.38.1...v0.39.0) (2026-12-11)
 
 
