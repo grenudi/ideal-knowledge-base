@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.41.0...v0.41.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* the author-waits query is in the generic list ([#195](https://github.com/grenudi/ideal-knowledge-base/issues/195)) ([1abc198](https://github.com/grenudi/ideal-knowledge-base/commit/1abc198e178dde161711d64d776c38af6fee176e))
+
 ## [0.41.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.40.2...v0.41.0) (2026-12-23)
 
 
