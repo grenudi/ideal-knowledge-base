@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.0...v0.45.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* a base's land-regen runs ikb compose, said in the entry laid into every base ([#211](https://github.com/grenudi/ideal-knowledge-base/issues/211)) ([54732c8](https://github.com/grenudi/ideal-knowledge-base/commit/54732c854e4de710cc030e8253c9796a14ecc8ce))
+
 ## [0.45.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.44.0...v0.45.0) (2026-12-23)
 
 
