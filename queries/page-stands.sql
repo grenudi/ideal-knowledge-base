@@ -22,8 +22,16 @@ SELECT
   || chr(10)
   || coalesce(
     string_agg(
-      '## ' || about || ' (' || CAST(date AS VARCHAR) || ')' || chr(10) || chr(10) || says,
-      chr(10) || chr(10)
+      '## '
+      || about
+      || ' ('
+      || CAST(date AS VARCHAR)
+      || ')'
+      || chr(10)
+      || chr(10)
+      || says,
+      chr(10)
+      || chr(10)
       ORDER BY
         about
     ),

@@ -12,7 +12,15 @@ SELECT
   || chr(10)
   || coalesce(
     string_agg(
-      '| ' || CAST(date AS VARCHAR) || ' | `' || id || '` ' || replace(brief, '|', '\|') || ' | ' || coalesce(about, '') || ' |',
+      '| '
+      || CAST(date AS VARCHAR)
+      || ' | `'
+      || id
+      || '` '
+      || replace(brief, '|', '\|')
+      || ' | '
+      || coalesce(about, '')
+      || ' |',
       chr(10)
       ORDER BY
         date DESC,

@@ -12,7 +12,15 @@ SELECT
   || chr(10)
   || coalesce(
     string_agg(
-      '| `' || id || '` | ' || status || ' | ' || coalesce(about, '') || ' | ' || replace(title, '|', '\|') || ' |',
+      '| `'
+      || id
+      || '` | '
+      || status
+      || ' | '
+      || coalesce(about, '')
+      || ' | '
+      || replace(title, '|', '\|')
+      || ' |',
       chr(10)
       ORDER BY
         CASE status
