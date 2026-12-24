@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.1...v0.46.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* a removal in generic names one path, and every path is checked ([#224](https://github.com/grenudi/ideal-knowledge-base/issues/224)) ([7188f0d](https://github.com/grenudi/ideal-knowledge-base/commit/7188f0da7a151f75317bd1624e28f3e0448ab8c7))
+
 ## [0.46.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.0...v0.46.1) (2026-12-24)
 
 
