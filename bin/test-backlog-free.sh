@@ -23,4 +23,12 @@ ik set backlog --key held-again --field witness=
 [ "$(field held-again waits)" = "a SIM" ] || fail "ikb set changed another field"
 if ikb set backlog --key held-again --field status= --skip-render >/dev/null 2>&1; then fail "a required field was emptied"; fi
 if ikb backlog-free --id no-such --why x --skip-render >/dev/null 2>&1; then fail "an item that is not there was freed"; fi
+# a record that only updates keeps what it is not given, so an empty value is refused, naming the ways - never kept quietly
+for rec in "upstream-state --id x --state sent --waits=" "hardware-status --id x --status ok --note="; do
+	out=$(ikb $rec --skip-render 2>&1) && fail "'$rec' was accepted"
+	echo "$out" | grep -q 'ikb set TABLE --key K --field' || fail "'$rec' did not name the way: $out"
+done
+# a record that makes a row takes an empty option as not given
+ik backlog --title "Plain" --id plain --about ikb --note ""
+[ "$(field plain waits)" = null ] || fail "an empty option on a new row was not taken as not given"
 echo "test-backlog-free: ok"
