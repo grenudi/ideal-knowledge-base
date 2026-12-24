@@ -49,6 +49,16 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	chk=$(tad check 2>&1) || { echo "$r: $sname $latest not laid - tad check on the laid base says: $(echo "$chk" | grep -m1 . | cut -c1-200); a base keeping its own tables.toml adds what the release declares" >&2; return 1; }
 	if ! sh "$here/bin/check-own.sh" "$wt" >> "$said" 2>&1; then own=1; fi
 	tad canon >/dev/null
+	# a base's scripts, Makefile and workflows call only verbs its pinned tad has: a tad that dropped one (render) left
+	# callers that fail quietly or check nothing; the round says which and refuses, the base mends it first
+	if [ -f "$wt/bin/install-tad.sh" ]; then
+		bt="$scratch/tad-$(basename "$r")"; mkdir -p "$bt"
+		if TAD_DEST="$bt" sh "$wt/bin/install-tad.sh" >/dev/null 2>&1; then
+			if ! verbs=$(PATH="$bt:$PATH" sh "$here/bin/check-tad-verbs.sh" "$wt" 2>&1); then
+				echo "$verbs" >&2; echo "$r: $sname $latest not laid - the base calls a tad verb its pinned tad does not have" >&2; return 1
+			fi
+		fi
+	fi
 	# a base that commits its rendered pages under its own `make render` and its own pinned tad gets them re-rendered
 	# (its Makefile is at the repository root or in the base's folder)
 	mk=""; for d in "$wt" "$basedir"; do [ -z "$mk" ] && [ -f "$d/Makefile" ] && grep -q '^render:' "$d/Makefile" && mk=$d; done
