@@ -80,7 +80,7 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 		echo "$r: $sname $latest laid, but this base changed a followed file - left as a pull request"
 	else
 		# a check GitHub leaves running holds land for hours: the round bounds each base and says which one it stopped on
-		rc=0; timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual > "$said.land" 2>&1 || rc=$?
+		rc=0; AGENT_NAME="${AGENT_NAME:-ikb-pin-job.$(date +%Y%m%dT%H%M)}" timeout "${PINS_LAND_SECONDS:-1500}" land --no-manual > "$said.land" 2>&1 || rc=$?
 		case $rc in
 		0) echo "$r: $sname ${pin:-none} -> $latest, landed" ;;
 		124) echo "$r: $sname $latest did not land within ${PINS_LAND_SECONDS:-1500} s (a check still running?); left on build/$sname-$latest, the round goes on" >&2; return 1 ;;
