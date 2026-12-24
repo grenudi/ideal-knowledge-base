@@ -30,7 +30,7 @@ land-check: $(TOOLS)/tad
 	sh bin/test-pin-takes-out.sh
 	sh bin/test-pin-signs.sh
 	sh bin/test-drop-rendered.sh
-	sh bin/test-check-tad-verbs.sh
+	PATH="$(BUILT):$$PATH" sh bin/test-tad-verbs.sh
 	sh bin/test-close-older-rounds.sh
 	# the life of a patch, recorded and read back, by the released ikb the pin names; in a release PR that release
 	# is not published yet, so the ikb built from this very tree stands in (it is the one that release publishes)

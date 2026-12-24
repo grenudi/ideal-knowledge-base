@@ -15,6 +15,7 @@ mod model;
 mod name;
 mod pin;
 mod text;
+mod verbs;
 
 const ABOUT: &str =
     "Record into a knowledge base by domain commands read from its own records/*.sql";
@@ -169,6 +170,20 @@ fn run() -> Result<()> {
             } else {
                 println!("composed: {} page(s) written", off.len());
             }
+        }
+        "tad-verbs" => {
+            let dir = args.get(1).map(String::as_str).unwrap_or(".");
+            let found = verbs::unknown_calls(Path::new(dir))?;
+            if !found.is_empty() {
+                for f in &found {
+                    println!("{f}");
+                }
+                bail!(
+                    "{} call(s) of a tad verb the pinned tad does not have",
+                    found.len()
+                );
+            }
+            println!("every tad verb called is one tad has");
         }
         "completions" => {
             let shell = args.get(1).map(String::as_str).unwrap_or("");
@@ -446,6 +461,7 @@ fn command_help(name: &str, all: &[Statement]) -> Result<String> {
         "remove" => "ikb remove TABLE --key K [--key K2] [--skip-render] [--tables FILE]",
         "completions" => "ikb completions bash|zsh|fish|nushell",
         "compose" => "ikb compose [--check]",
+        "tad-verbs" => "ikb tad-verbs [DIR]",
         "name" => "ikb name --role ROLE --purpose ID [--domain D] [--tables FILE]",
         "help" => "ikb help [COMMAND]",
         _ => "ikb page|man [--tables FILE]",

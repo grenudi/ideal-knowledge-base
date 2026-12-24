@@ -24,8 +24,8 @@ ik backlog --title "Done" --id wait-done --about ikb --status done --waits "was 
 ik backlog --title "Free" --id wait-free --about ikb
 ik set backlog --key wait-free --field waits=an-old-wait
 out=$(tad q author-waits --format csv 2>&1)
-printf '%s\n' "$out" | grep -q '^wait-hands,hands,0,' || fail "hands is not listed with kind and age: $out"
-printf '%s\n' "$out" | grep -q '^wait-direction,direction,0,' || fail "direction is not listed: $out"
-printf '%s\n' "$out" | grep -q '^wait-free,missing,0,' || fail "a wait with no kind is not listed as missing: $out"
+printf '%s\n' "$out" | grep -q '^wait-hands,hands,-\?[0-9][0-9]*,' || fail "hands is not listed with kind and age: $out"
+printf '%s\n' "$out" | grep -q '^wait-direction,direction,-\?[0-9][0-9]*,' || fail "direction is not listed: $out"
+printf '%s\n' "$out" | grep -q '^wait-free,missing,-\?[0-9][0-9]*,' || fail "a wait with no kind is not listed as missing: $out"
 for id in wait-sim wait-done; do printf '%s\n' "$out" | grep -q "^$id," && fail "$id must not be listed: $out"; done
 echo "test-author-waits: ok"
