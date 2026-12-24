@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.6...v0.47.0) (2026-12-24)
+
+
+### Features
+
+* rhizoid is the one follower; bin/follow.sh now runs the pinned rhizoid follow ([#236](https://github.com/grenudi/ideal-knowledge-base/issues/236)) ([aaa2702](https://github.com/grenudi/ideal-knowledge-base/commit/aaa2702e55befbbc4abd07ccee5d8d0030d6e90f))
+
 ## [0.46.6](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.5...v0.46.6) (2026-12-24)
 
 
