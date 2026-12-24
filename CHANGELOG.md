@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.3...v0.45.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* install-tad says when it replaces another version in the shared folder ([#218](https://github.com/grenudi/ideal-knowledge-base/issues/218)) ([a246c1c](https://github.com/grenudi/ideal-knowledge-base/commit/a246c1c4f0fec6958edce09972b17ca5fb367928))
+
 ## [0.45.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.2...v0.45.3) (2026-12-24)
 
 
