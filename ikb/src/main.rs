@@ -285,6 +285,16 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
         if matches!(resolved.source(&k), Some(Source::Arg) | Some(Source::Env)) {
             let raw = resolved.raw(&k).unwrap_or_default();
             if raw.is_empty() {
+                // a record that only updates keeps a field it is not given: an empty value there would be kept
+                // quietly, as if it had cleared the field (it did not) - so it is refused, naming the ways
+                if s.body.contains("UPDATE") && !s.body.contains("INSERT") {
+                    bail!(
+                        "--{} is empty: {} keeps what it is not given, so an empty value would clear nothing; to clear a field use `ikb set TABLE --key K --field {}=` (a wait: `ikb backlog-free --id ID --why ...`), or leave the option out",
+                        p.name.replace('_', "-"),
+                        s.name,
+                        p.name
+                    );
+                }
                 continue; // an empty value is not a value: the option is not given
             }
             given.push((p.name.clone(), text::expand(raw, &mut std::io::stdin())?));
