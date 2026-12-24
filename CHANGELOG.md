@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.50.0...v0.51.0) (2026-12-24)
+
+
+### Features
+
+* ikb record, set and remove rewrite the composed pages; page-index lists them ([#252](https://github.com/grenudi/ideal-knowledge-base/issues/252)) ([ec56588](https://github.com/grenudi/ideal-knowledge-base/commit/ec56588289b732268fd39e1312575f5bbbd8c0c3))
+
 ## [0.50.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.49.0...v0.50.0) (2026-12-24)
 
 
