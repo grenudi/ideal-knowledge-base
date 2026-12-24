@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.2...v0.45.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* a record that only updates refuses an empty value, naming how to clear a field ([#216](https://github.com/grenudi/ideal-knowledge-base/issues/216)) ([c209065](https://github.com/grenudi/ideal-knowledge-base/commit/c209065ecc9a775ef74282046cc52882ff430ba4))
+
 ## [0.45.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.1...v0.45.2) (2026-12-23)
 
 
