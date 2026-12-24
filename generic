@@ -25,6 +25,7 @@ data/thing_questions.json
 .gitattributes
 AGENTS.md
 tables.toml
+bin/drop-rendered.sh
 bin/install-ikb.sh
 #! remove = bin/check-licences.sh
 #! remove = bin/test-licences.sh
@@ -42,6 +43,9 @@ queries/upstreaming-counts.sql
 queries/decided.sql
 queries/ready.sql
 queries/author-waits.sql
+queries/page-next.sql
+queries/page-decisions.sql
+queries/page-stands.sql
 records/hardware.sql
 records/hardware-status.sql
 queries/hardware.sql
