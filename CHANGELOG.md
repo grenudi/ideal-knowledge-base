@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.3...v0.46.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* a round checks the laid base, renders where the Makefile is and closes older rounds ([#230](https://github.com/grenudi/ideal-knowledge-base/issues/230)) ([84e0a8f](https://github.com/grenudi/ideal-knowledge-base/commit/84e0a8f1f7f7fc8bb93500c56ceac3cf0ed9e877))
+
 ## [0.46.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.2...v0.46.3) (2026-12-24)
 
 
