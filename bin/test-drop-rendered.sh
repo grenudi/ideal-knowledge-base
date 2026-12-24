@@ -12,4 +12,6 @@ out=$(sh "$here/bin/drop-rendered.sh")
 [ ! -f docs/a.md ] || fail "an unnamed rendered page stayed"
 [ -f docs/b.md ] && echo "$out" | grep -q 'docs/b.md: kept - named by README.md' || fail "a named page was removed or not said: $out"
 [ -f docs/hand.md ] || fail "a hand-written page was removed"
+# a docs/ served as a site is left alone
+touch docs/_config.yml; git add -A; out=$(sh "$here/bin/drop-rendered.sh"); [ -f docs/b.md ] && echo "$out" | grep -q 'served as a site' || fail "a served docs/ was touched: $out"
 echo "test-drop-rendered: ok"
