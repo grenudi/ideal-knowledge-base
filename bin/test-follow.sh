@@ -121,3 +121,12 @@ for bad in '../outside.sh' 'a/../../outside.sh' '/etc/outside.sh' '#! remove = .
 	[ "$rc" = 2 ] || fail "'$bad' was not refused (ended $rc)"
 	[ ! -e "$cbase/queries/q.sql" ] || fail "'$bad' was refused after files were laid"
 done
+# a last remove line with no newline is checked too, and a removal is never a pattern: nothing outside is deleted
+for bad in '#! remove = ../out/file' '#! remove = .*/out/file'; do
+	csrc="$work/csrc"; rm -rf "$csrc" "$work/cbase"; mkdir -p "$csrc" "$work/cbase/out" "$work/cbase/sub"; echo keep > "$work/cbase/out/file"
+	printf 'q.sql\n%s' "$bad" > "$csrc/generic"; echo q > "$csrc/q.sql"
+	$git -C "$csrc" init -q; $git -C "$csrc" add -A; $git -C "$csrc" commit -qm v1; $git -C "$csrc" tag v0.1.0
+	cbase="$work/cbase/sub"; printf 'source = "x/csrc"\nversion = "0.0.1"\nown = []\n' > "$cbase/idealkb.toml"
+	sh "$here/bin/follow.sh" --source "$csrc" "$cbase" 0.1.0 > "$work/said" 2>&1 || true
+	[ -e "$work/cbase/out/file" ] || fail "'$bad' deleted a file outside the base"
+done
