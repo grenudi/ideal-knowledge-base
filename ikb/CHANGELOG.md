@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.1](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.13.0...ikb-v0.13.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* a record that only updates refuses an empty value, naming how to clear a field ([#216](https://github.com/grenudi/ideal-knowledge-base/issues/216)) ([c209065](https://github.com/grenudi/ideal-knowledge-base/commit/c209065ecc9a775ef74282046cc52882ff430ba4))
+
 ## [0.13.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.12.4...ikb-v0.13.0) (2026-12-23)
 
 
