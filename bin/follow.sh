@@ -41,12 +41,29 @@ drift=0
 bad_path() { # F: refuse, saying why
 	case /$1/ in */../*) echo "follow.sh: $new's generic names '$1', which climbs out of the repository - refused" >&2; exit 2 ;; esac
 	case $1 in /*) echo "follow.sh: $new's generic names '$1', an absolute path - refused" >&2; exit 2 ;; esac
+	case /$1/ in */.git/*) echo "follow.sh: $new's generic names '$1' inside .git - refused" >&2; exit 2 ;; esac
 }
 for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do bad_path "$f"; done
 at "$new" generic | sed -n 's/^#! remove = \(.*\)$/\1/p' | while IFS= read -r f || [ -n "$f" ]; do
 	case $f in *[[:space:]]* | '') echo "follow.sh: $new's generic has the removal '$f': a removal names one path - refused" >&2; exit 2 ;; esac
 	bad_path "$f"
 done || exit 2
+# nothing is written or deleted through a symlink the follower already has, or into .git: the place of every file, and of
+# the pin, is checked once before anything is laid
+root_p=$(cd -P "$root" && pwd -P)
+safe_dest() { # BASEDIR F
+	p="$1/$2"; d=$(dirname "$p")
+	while [ ! -d "$d" ]; do d=$(dirname "$d"); done
+	rd=$(cd -P "$d" && pwd -P)
+	case $rd/ in "$root_p"/*) ;; *) echo "follow.sh: '$2' would be laid outside the repository through a symlink - refused" >&2; exit 2 ;; esac
+	[ ! -L "$p" ] || { echo "follow.sh: '$2' is a symlink in this base - refused" >&2; exit 2; }
+}
+bad_path "$pinname"; safe_dest "$root" "$pinname"
+[ -z "$from" ] || bad_path "${from%/}"
+for f in $(at "$new" generic | sed 's/^#! remove = //' | grep -vE '^[[:space:]]*(#|$)'); do
+	bd=$base; case $f in bin/install-ikb.sh | bin/install-tad.sh) bd=$root ;; esac
+	safe_dest "$bd" "$f"
+done
 for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do
 	# the install scripts are the repository's tooling, at its root bin/ where tad init puts them, never in a base folder
 	bd=$base; case $f in bin/install-ikb.sh | bin/install-tad.sh) bd=$root ;; esac

@@ -130,3 +130,19 @@ for bad in '#! remove = ../out/file' '#! remove = .*/out/file'; do
 	sh "$here/bin/follow.sh" --source "$csrc" "$cbase" 0.1.0 > "$work/said" 2>&1 || true
 	[ -e "$work/cbase/out/file" ] || fail "'$bad' deleted a file outside the base"
 done
+# the pin name, a path into .git and a symlink the follower already has are refused too, and nothing is written outside
+for case in 'pin=../p.toml' 'pin=/tmp/p.toml' 'list=.git/config' 'link=file' 'link=dir'; do
+	csrc="$work/csrc"; rm -rf "$csrc" "$work/cbase"; mkdir -p "$csrc/queries" "$work/cbase/sub" "$work/cbase/outside"; echo keep > "$work/cbase/outside/q.sql"
+	cbase="$work/cbase/sub"; printf 'source = "x/csrc"\nversion = "0.0.1"\nown = []\n' > "$cbase/idealkb.toml"; echo q > "$csrc/queries/q.sql"
+	case $case in
+	pin=*) printf '#! pin = %s\nqueries/q.sql\n' "${case#pin=}" > "$csrc/generic" ;;
+	list=*) printf 'queries/q.sql\n%s\n' "${case#list=}" > "$csrc/generic" ;;
+	link=file) printf 'queries/q.sql\n' > "$csrc/generic"; mkdir -p "$cbase/queries"; ln -s "$work/cbase/outside/q.sql" "$cbase/queries/q.sql" ;;
+	link=dir) printf 'queries/q.sql\n' > "$csrc/generic"; ln -s "$work/cbase/outside" "$cbase/queries" ;;
+	esac
+	$git -C "$csrc" init -q; $git -C "$csrc" add -A; $git -C "$csrc" commit -qm v1; $git -C "$csrc" tag v0.1.0
+	rc=0; sh "$here/bin/follow.sh" --source "$csrc" "$cbase" 0.1.0 > "$work/said" 2>&1 || rc=$?
+	[ "$rc" = 2 ] || fail "'$case' was not refused (ended $rc): $(tail -n 2 "$work/said")"
+	[ "$(cat "$work/cbase/outside/q.sql")" = keep ] || fail "'$case' wrote outside the base"
+	[ ! -e "$work/p.toml" ] && [ ! -e /tmp/p.toml ] || fail "'$case' wrote its pin outside"
+done
