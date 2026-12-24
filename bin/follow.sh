@@ -13,6 +13,7 @@
 #                              base's root. The pin file also holds source = "OWNER/REPO" (what update-pins reads), version, own.
 # Ends 0 when the base had no change of its own to a generic file, 3 when it had, 2 on a wrong call.
 set -eu
+set -f # a path of generic is never a pattern
 kb=$(cd "$(dirname "$0")/.." && pwd)
 if [ "${1:-}" = --source ]; then [ $# -ge 2 ] || { echo "usage: follow.sh [--source DIR] BASE VERSION" >&2; exit 2; }; kb=$(cd "$2" && pwd); shift 2; fi
 [ $# -eq 2 ] || { echo "usage: follow.sh [--source DIR] BASE VERSION" >&2; exit 2; }
@@ -42,7 +43,7 @@ bad_path() { # F: refuse, saying why
 	case $1 in /*) echo "follow.sh: $new's generic names '$1', an absolute path - refused" >&2; exit 2 ;; esac
 }
 for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do bad_path "$f"; done
-at "$new" generic | sed -n 's/^#! remove = \(.*\)$/\1/p' | while IFS= read -r f; do
+at "$new" generic | sed -n 's/^#! remove = \(.*\)$/\1/p' | while IFS= read -r f || [ -n "$f" ]; do
 	case $f in *[[:space:]]* | '') echo "follow.sh: $new's generic has the removal '$f': a removal names one path - refused" >&2; exit 2 ;; esac
 	bad_path "$f"
 done || exit 2
