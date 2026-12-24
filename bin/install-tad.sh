@@ -14,5 +14,11 @@ want=$(grep " \./$name.tar.gz\$\| $name.tar.gz\$" "$work/SHA256SUMS" | cut -d' '
 have=$(sha256sum "$work/$name.tar.gz" | cut -d' ' -f1)
 [ -n "$want" ] && [ "$want" = "$have" ] || { echo "install-tad: the download does not match the release's checksum" >&2; exit 1; }
 tar -xzf "$work/$name.tar.gz" -C "$work"
+# the destination is shared by every base on this machine: replacing another version there is said, never quiet; a run of
+# a base's own (its checks, a test) names a folder of its own with TAD_DEST and leaves this one as it is
+old=$("$dest/tad" --version 2>/dev/null | sed 's/^tad //' || true)
+if [ -n "$old" ] && [ "$old" != "$version" ]; then
+	echo "install-tad: replaces tad $old with $version in $dest - every base using that tad now runs $version; TAD_DEST=DIR installs one of its own" >&2
+fi
 mkdir -p "$dest" && install -m 755 "$work/$name/tad" "$dest/tad"
 echo "tad $version installed in $dest"
