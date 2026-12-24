@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.48.0...v0.48.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* the page queries say what they hold, and the entry says what docs/ is ([#244](https://github.com/grenudi/ideal-knowledge-base/issues/244)) ([0ec736e](https://github.com/grenudi/ideal-knowledge-base/commit/0ec736e0088d9c1e4ccaf90aab9dc6295ccf52ac))
+
 ## [0.48.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.47.1...v0.48.0) (2026-12-24)
 
 
