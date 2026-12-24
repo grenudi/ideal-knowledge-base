@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.6](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.5...v0.46.6) (2026-12-24)
+
+
+### Bug Fixes
+
+* follow checks the pin name, refuses .git and never writes through a symlink ([#234](https://github.com/grenudi/ideal-knowledge-base/issues/234)) ([c9d940b](https://github.com/grenudi/ideal-knowledge-base/commit/c9d940b32182ef99efb13e77e6628ce9b9f3bb2a))
+
 ## [0.46.5](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.4...v0.46.5) (2026-12-24)
 
 
