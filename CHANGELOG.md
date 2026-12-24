@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.4...v0.46.0) (2026-12-24)
+
+
+### Features
+
+* kinds carry an optional seq, so a base's overview can order them ([#220](https://github.com/grenudi/ideal-knowledge-base/issues/220)) ([867f19c](https://github.com/grenudi/ideal-knowledge-base/commit/867f19cfdcca6744b186f542bbd1333a43445ba7))
+
 ## [0.45.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.3...v0.45.4) (2026-12-24)
 
 
