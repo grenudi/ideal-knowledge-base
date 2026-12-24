@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.0...v0.46.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* a pin names the install scripts at the repository root, also for a base in a folder ([#222](https://github.com/grenudi/ideal-knowledge-base/issues/222)) ([42f307d](https://github.com/grenudi/ideal-knowledge-base/commit/42f307db109d08e61c38542aadc38e8c7409079e))
+
 ## [0.46.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.45.4...v0.46.0) (2026-12-24)
 
 
