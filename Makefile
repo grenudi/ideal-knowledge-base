@@ -29,6 +29,7 @@ land-check: $(TOOLS)/tad
 	sh bin/test-pin-failures.sh
 	sh bin/test-pin-takes-out.sh
 	sh bin/test-pin-signs.sh
+	sh bin/test-close-older-rounds.sh
 	# the life of a patch, recorded and read back, by the released ikb the pin names; in a release PR that release
 	# is not published yet, so the ikb built from this very tree stands in (it is the one that release publishes)
 	test -x $(TOOLS)/released/ikb || IKB_DEST=$(TOOLS)/released XDG_DATA_HOME=$(TOOLS)/share XDG_CONFIG_HOME=$(TOOLS)/config sh bin/install-ikb.sh || true

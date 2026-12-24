@@ -46,13 +46,16 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 		tad q $q --format csv >/dev/null 2>&1 || { echo "$r: tad q $q does not answer on this base" >&2; asked=0; }
 	done
 	[ "$asked" = 1 ] || { echo "$r: $sname $latest not laid - the base needs what the release asks of its own tables first" >&2; return 1; }
+	chk=$(tad check 2>&1) || { echo "$r: $sname $latest not laid - tad check on the laid base says: $(echo "$chk" | grep -m1 . | cut -c1-200); a base keeping its own tables.toml adds what the release declares" >&2; return 1; }
 	if ! sh "$here/bin/check-own.sh" "$wt" >> "$said" 2>&1; then own=1; fi
 	tad canon >/dev/null
 	# a base that commits its rendered pages under its own `make render` and its own pinned tad gets them re-rendered
-	if [ -f "$wt/Makefile" ] && grep -q '^render:' "$wt/Makefile" && [ -f "$wt/bin/install-tad.sh" ]; then
+	# (its Makefile is at the repository root or in the base's folder)
+	mk=""; for d in "$wt" "$basedir"; do [ -z "$mk" ] && [ -f "$d/Makefile" ] && grep -q '^render:' "$d/Makefile" && mk=$d; done
+	if [ -n "$mk" ] && [ -f "$wt/bin/install-tad.sh" ]; then
 		bt="$scratch/tad-$(basename "$r")"; mkdir -p "$bt"
 		if TAD_DEST="$bt" sh "$wt/bin/install-tad.sh" >/dev/null 2>&1 && PATH="$bt:$PATH" tad engine >/dev/null 2>&1 &&
-			PATH="$bt:$PATH" make -s -C "$wt" canon render >/dev/null 2>&1; then :; else echo "$r: its own make render did not run - its pages may be stale" >> "$said"; fi
+			PATH="$bt:$PATH" make -s -C "$mk" canon render >/dev/null 2>&1; then :; else echo "$r: its own make render did not run - its pages may be stale" >> "$said"; fi
 	fi
 	# a base that keeps glimpses (oco.toml names its glimpses file) lands only a change that carries one
 	glimpse=""
@@ -67,6 +70,8 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	takes=$(sh "$here/bin/pin-takes-out.sh" "$src" "$latest" "$pinname")
 	git -c user.name="${GIT_NAME:-idealkb update-pins}" -c user.email="${GIT_EMAIL:-agent@creation-guidelines}" \
 		commit -qm "build: $sname $latest" -m "The pin moves from ${pin:-none} to $latest; the files as that release has them:" -m "$(cat "$said")" ${takes:+-m "$takes"} ${glimpse:+-m "Glimpse: $glimpse"}
+	# this round replaces the older ones of the base: they are closed, naming it
+	sh "$here/bin/close-older-rounds.sh" "$r" "$sname" "$latest" >&2 || true
 	if [ "$own" = 1 ]; then
 		# the base's own change to a followed file goes up to the source as a pull request there, as the base had it
 		for f in $(sed -n 's/^\(.*\): the base \(changed its generic part\|had its own version\) .*$/\1/p' "$said" | sort -u); do
