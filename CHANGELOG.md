@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.47.1...v0.48.0) (2026-12-24)
+
+
+### Features
+
+* bin/drop-rendered.sh and three page queries replace the pages tad no longer renders ([#242](https://github.com/grenudi/ideal-knowledge-base/issues/242)) ([3a853d7](https://github.com/grenudi/ideal-knowledge-base/commit/3a853d70490b66cc156365ed9327684ee9b6440f))
+
 ## [0.47.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.47.0...v0.47.1) (2026-12-24)
 
 
