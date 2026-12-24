@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.49.0...v0.50.0) (2026-12-24)
+
+
+### Features
+
+* a composed page may stand straight under docs/, and drop-rendered leaves a served docs/ alone ([#250](https://github.com/grenudi/ideal-knowledge-base/issues/250)) ([62bc09d](https://github.com/grenudi/ideal-knowledge-base/commit/62bc09df156beb23ed908bbb9ee91cbb30cec692))
+
 ## [0.49.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.48.1...v0.49.0) (2026-12-24)
 
 
