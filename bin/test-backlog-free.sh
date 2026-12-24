@@ -31,4 +31,11 @@ done
 # a record that makes a row takes an empty option as not given
 ik backlog --title "Plain" --id plain --about ikb --note ""
 [ "$(field plain waits)" = null ] || fail "an empty option on a new row was not taken as not given"
+# a record or a change rewrites the composed pages, so that none stands behind its rows
+ik composed-page --page docs/composed/next.md --query page-next --about ikb --brief "the work ahead"
+ikb compose >/dev/null
+ikb backlog --title "Page row" --id page-row --about ikb --note "n" >/dev/null
+grep -q 'page-row' docs/composed/next.md || fail "a record did not rewrite the composed page"
+ikb set backlog --key page-row --field status=done >/dev/null
+! grep -q 'page-row' docs/composed/next.md || fail "a change did not rewrite the composed page"
 echo "test-backlog-free: ok"

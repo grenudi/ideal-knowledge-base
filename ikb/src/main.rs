@@ -126,6 +126,10 @@ fn run() -> Result<()> {
             };
             if !call.skip_render {
                 canon(&tables, "change")?;
+                let written = compose::refresh(&tables)?;
+                if !written.is_empty() {
+                    println!("composed pages written: {}", written.join(", "));
+                }
             }
             println!(
                 "{said}{}",
@@ -399,6 +403,10 @@ fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
     {
         canon(tables, "record")?;
         said.push("canon done".into());
+        let written = compose::refresh(tables)?;
+        if !written.is_empty() {
+            said.push(format!("composed pages written: {}", written.join(", ")));
+        }
     } else {
         said.push("run tad canon once you have recorded all".into());
     }

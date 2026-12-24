@@ -98,6 +98,15 @@ fn written(p: &Page) -> Result<String> {
     text_of(&tad(&args)?).with_context(|| format!("page {}", p.page))
 }
 
+/// Rewrites the composed pages after a record changed the data, so that a page never stands behind its rows: nothing
+/// when the base declares no composed_pages; the pages written otherwise.
+pub fn refresh(tables: &str) -> Result<Vec<String>> {
+    if declared(tables).is_err() {
+        return Ok(Vec::new());
+    }
+    run(false, tables)
+}
+
 /// Write every page (or, with `check`, compare). Returns the pages that were not what their query writes:
 /// changed when writing, differing or missing when checking.
 pub fn run(check: bool, tables: &str) -> Result<Vec<String>> {
