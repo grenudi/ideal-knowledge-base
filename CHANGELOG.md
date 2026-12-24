@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.47.0...v0.47.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* idealkb no longer marks composed pages generated in every base ([#239](https://github.com/grenudi/ideal-knowledge-base/issues/239)) ([88865af](https://github.com/grenudi/ideal-knowledge-base/commit/88865af922347105e5a9a79230c4704079668624))
+
 ## [0.47.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.6...v0.47.0) (2026-12-24)
 
 
