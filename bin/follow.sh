@@ -35,11 +35,17 @@ fi
 part() { awk -v m="$mark" '$0 ~ (m ":begin") { on = 1 } on { print } $0 ~ (m ":end") { on = 0 }'; }
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 drift=0
-# a path a release names stays inside the repository: never absolute, never climbing out with `..`
-for f in $(at "$new" generic | sed 's/^#! remove = //' | grep -vE '^[[:space:]]*(#|$)'); do
-	case /$f/ in */../* ) echo "follow.sh: $new's generic names '$f', which climbs out of the repository - refused" >&2; exit 2 ;; esac
-	case $f in /*) echo "follow.sh: $new's generic names '$f', an absolute path - refused" >&2; exit 2 ;; esac
-done
+# a path a release names stays inside the repository: never absolute, never climbing out with `..`; a removal names one path
+# (a value with a space is refused - the loop below would take its words for paths)
+bad_path() { # F: refuse, saying why
+	case /$1/ in */../*) echo "follow.sh: $new's generic names '$1', which climbs out of the repository - refused" >&2; exit 2 ;; esac
+	case $1 in /*) echo "follow.sh: $new's generic names '$1', an absolute path - refused" >&2; exit 2 ;; esac
+}
+for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do bad_path "$f"; done
+at "$new" generic | sed -n 's/^#! remove = \(.*\)$/\1/p' | while IFS= read -r f; do
+	case $f in *[[:space:]]* | '') echo "follow.sh: $new's generic has the removal '$f': a removal names one path - refused" >&2; exit 2 ;; esac
+	bad_path "$f"
+done || exit 2
 for f in $(at "$new" generic | grep -vE '^[[:space:]]*(#|$)'); do
 	# the install scripts are the repository's tooling, at its root bin/ where tad init puts them, never in a base folder
 	bd=$base; case $f in bin/install-ikb.sh | bin/install-tad.sh) bd=$root ;; esac
