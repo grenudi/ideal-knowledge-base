@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.48.1...v0.49.0) (2026-12-24)
+
+
+### Features
+
+* a base's callers of a tad verb its pinned tad lacks are named, and the round refuses them ([#246](https://github.com/grenudi/ideal-knowledge-base/issues/246)) ([2a30101](https://github.com/grenudi/ideal-knowledge-base/commit/2a30101784019156e6696838e9428cfa88f0665e))
+
 ## [0.48.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.48.0...v0.48.1) (2026-12-24)
 
 
