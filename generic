@@ -26,7 +26,7 @@ data/thing_questions.json
 AGENTS.md
 tables.toml
 bin/drop-rendered.sh
-bin/check-tad-verbs.sh
+#! remove = bin/check-tad-verbs.sh
 bin/install-ikb.sh
 #! remove = bin/check-licences.sh
 #! remove = bin/test-licences.sh

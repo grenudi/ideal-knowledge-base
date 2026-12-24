@@ -19,6 +19,7 @@ serde_json = "1"
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
 tad = { git = "https://github.com/creation-guidelines/tad-engine", tag = "tad-v0.8.0" }
+shell-reader = { git = "https://github.com/grenudi/ideal-agent", rev = "4f1413c25ed7687c96e6cdcdd6f207660012e694" }
 
 [dev-dependencies]
 schema-from-types = { git = "https://github.com/grenudi/schema-from-types", tag = "v0.1.0" }

@@ -57,8 +57,9 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	# callers that fail quietly or check nothing; the round says which and refuses, the base mends it first
 	if [ -f "$wt/bin/install-tad.sh" ]; then
 		bt="$scratch/tad-$(basename "$r")"; mkdir -p "$bt"
-		if TAD_DEST="$bt" sh "$wt/bin/install-tad.sh" >/dev/null 2>&1; then
-			if ! verbs=$(PATH="$bt:$PATH" sh "$here/bin/check-tad-verbs.sh" "$wt" 2>&1); then
+		if ! ikb help tad-verbs >/dev/null 2>&1; then echo "$r: the ikb on this machine has no tad-verbs (install ikb 0.15 or later) - the base was not checked for tad verbs" >> "$said"
+		elif TAD_DEST="$bt" sh "$wt/bin/install-tad.sh" >/dev/null 2>&1; then
+			if ! verbs=$(PATH="$bt:$PATH" ikb tad-verbs "$wt" 2>&1); then
 				echo "$verbs" >&2; echo "$r: $sname $latest not laid - the base calls a tad verb its pinned tad does not have" >&2; return 1
 			fi
 		fi

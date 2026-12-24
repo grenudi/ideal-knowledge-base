@@ -24,6 +24,10 @@ pub const FIXED: &[(&str, &str)] = &[
         "compose",
         "write every composed page from the query its row names; --check fails when one is not what its query writes",
     ),
+    (
+        "tad-verbs",
+        "name every call, in the Makefile, workflows and scripts of DIR, of a verb the tad on the path does not have",
+    ),
     ("man", "the man page"),
     (
         "completions",
