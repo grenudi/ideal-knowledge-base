@@ -112,7 +112,7 @@ grep -q 'bin/old.sh: removed' "$work/said" || fail "the removal was not said"
 sh "$here/bin/follow.sh" --source "$rsrc" "$rbase" 0.1.0 > "$work/said" || fail "second follow ended $?"
 ! grep -q 'removed' "$work/said" || fail "a removal was said twice"
 # a path that climbs out of the repository, or is absolute, is refused - in the list and in a removal - and nothing is laid
-for bad in '../outside.sh' 'a/../../outside.sh' '/etc/outside.sh' '#! remove = ../outside.sh'; do
+for bad in '../outside.sh' 'a/../../outside.sh' '/etc/outside.sh' '#! remove = ../outside.sh' '#! remove = # x ../out/file' '#! remove = fine.sh ../out/file'; do
 	csrc="$work/csrc"; rm -rf "$csrc"; mkdir -p "$csrc"
 	printf 'queries/q.sql\n%s\n' "$bad" > "$csrc/generic"; echo q > "$csrc"/q.sql
 	$git -C "$csrc" init -q; $git -C "$csrc" add -A; $git -C "$csrc" commit -qm v1; $git -C "$csrc" tag v0.1.0
