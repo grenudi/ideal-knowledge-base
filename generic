@@ -47,6 +47,7 @@ queries/author-waits.sql
 queries/page-next.sql
 queries/page-decisions.sql
 queries/page-stands.sql
+queries/page-index.sql
 records/hardware.sql
 records/hardware-status.sql
 queries/hardware.sql

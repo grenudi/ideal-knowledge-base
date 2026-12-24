@@ -49,6 +49,10 @@ follow_one() { # follow_one SOURCE_DIR SOURCE_NAME LATEST PINNAME BASE
 	chk=$(tad check 2>&1) || { echo "$r: $sname $latest not laid - tad check on the laid base says: $(echo "$chk" | grep -m1 . | cut -c1-200); a base keeping its own tables.toml adds what the release declares" >&2; return 1; }
 	if ! sh "$here/bin/check-own.sh" "$wt" >> "$said" 2>&1; then own=1; fi
 	tad canon >/dev/null
+	# the composed pages are what their queries write now that the release may have changed a query
+	if grep -q '^\[tables.composed_pages\]' tables.toml 2>/dev/null; then
+		ikb compose >/dev/null 2>&1 || echo "$r: ikb compose did not run - its composed pages may be stale" >> "$said"
+	fi
 	# a base's scripts, Makefile and workflows call only verbs its pinned tad has: a tad that dropped one (render) left
 	# callers that fail quietly or check nothing; the round says which and refuses, the base mends it first
 	if [ -f "$wt/bin/install-tad.sh" ]; then
