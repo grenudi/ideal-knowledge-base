@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.3](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.2...v0.46.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* the pin job lands under a name of its own, ikb-pin-job.RUN ([#226](https://github.com/grenudi/ideal-knowledge-base/issues/226)) ([5aaaebc](https://github.com/grenudi/ideal-knowledge-base/commit/5aaaebcbd024337373446f799972eafed45b8e4f))
+
 ## [0.46.2](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.1...v0.46.2) (2026-12-24)
 
 
