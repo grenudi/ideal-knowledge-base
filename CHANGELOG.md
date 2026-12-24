@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.5](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.4...v0.46.5) (2026-12-24)
+
+
+### Bug Fixes
+
+* follow checks a last remove line without newline and never globs a path ([#232](https://github.com/grenudi/ideal-knowledge-base/issues/232)) ([c73496a](https://github.com/grenudi/ideal-knowledge-base/commit/c73496a51e4ec1ce2639a100462f5ca9c556be33))
+
 ## [0.46.4](https://github.com/grenudi/ideal-knowledge-base/compare/v0.46.3...v0.46.4) (2026-12-24)
 
 
