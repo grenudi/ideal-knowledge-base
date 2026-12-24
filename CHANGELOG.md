@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.51.0...v0.52.0) (2026-12-24)
+
+
+### Features
+
+* ikb tad-verbs reads the commands of a base and names a tad verb its tad lacks ([#254](https://github.com/grenudi/ideal-knowledge-base/issues/254)) ([3d7fd14](https://github.com/grenudi/ideal-knowledge-base/commit/3d7fd14f278ca4ae5cc9a71286a48b10f409b4ff))
+
 ## [0.51.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.50.0...v0.51.0) (2026-12-24)
 
 
