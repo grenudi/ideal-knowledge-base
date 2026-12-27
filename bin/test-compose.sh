@@ -30,6 +30,13 @@ echo hand >> docs/composed/hello.md
 ikb compose --check >/dev/null 2>&1 && fail "a hand-edited page passed the check"
 ikb compose >/dev/null
 ikb compose --check >/dev/null || fail "compose did not restore the page"
+# a page no row names stands and goes stale unseen: the check names it, compose takes it out and says so
+printf 'old\n' > docs/composed/stray.md
+said=$(ikb compose --check 2>&1) && fail "a page no row names passed the check"
+printf '%s\n' "$said" | grep -q 'stray.md (no row names it)' || fail "the stray page was not named: $said"
+ikb compose >/dev/null
+[ ! -e docs/composed/stray.md ] || fail "compose left the page no row names"
+ikb compose --check >/dev/null || fail "compose did not settle after taking the stray page out"
 # a base whose tables.toml does not declare composed_pages (a bare tad init base, as one that keeps tables.toml as
 # its own and so is never laid idealkb's part) is told so and what to do, not tad's catalog error
 bare="$work/bare"; mkdir -p "$bare" && (cd "$bare" && tad init . >/dev/null)
