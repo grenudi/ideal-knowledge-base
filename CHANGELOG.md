@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.1](https://github.com/grenudi/ideal-knowledge-base/compare/v0.52.0...v0.52.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* ikb backlog-go ends a go on any item, with or without a witness ([#256](https://github.com/grenudi/ideal-knowledge-base/issues/256)) ([bfbed2e](https://github.com/grenudi/ideal-knowledge-base/commit/bfbed2e846c9ae81f25bef553aca9a035f0e8307))
+
 ## [0.52.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.51.0...v0.52.0) (2026-12-24)
 
 
