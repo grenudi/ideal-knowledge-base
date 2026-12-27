@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.15.0...ikb-v0.16.0) (2026-12-27)
+
+
+### Features
+
+* ikb compose names, and takes out, a page under docs/composed that no row names ([#259](https://github.com/grenudi/ideal-knowledge-base/issues/259)) ([50ab104](https://github.com/grenudi/ideal-knowledge-base/commit/50ab104f26e9230bfc3e52bf6b02457818f965ba))
+
 ## [0.15.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.14.0...ikb-v0.15.0) (2026-12-24)
 
 
