@@ -107,12 +107,40 @@ pub fn refresh(tables: &str) -> Result<Vec<String>> {
     run(false, tables)
 }
 
-/// Write every page (or, with `check`, compare). Returns the pages that were not what their query writes:
+/// The .md files under a folder, each as the path from the folder's own start (`docs/composed/a/b.md`).
+fn md_files(dir: &Path, out: &mut Vec<String>) {
+    let Ok(read) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for e in read.flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            md_files(&p, out);
+        } else if p.extension().is_some_and(|x| x == "md") {
+            out.push(p.to_string_lossy().into_owned());
+        }
+    }
+}
+
+/// Write every page (or, with `check`, compare); a page no row names is taken out (or, with `check`, named). Returns the pages that were not what their query writes:
 /// changed when writing, differing or missing when checking.
 pub fn run(check: bool, tables: &str) -> Result<Vec<String>> {
     declared(tables)?;
     let mut off = Vec::new();
-    for p in pages()? {
+    let rows = pages()?;
+    // a page under docs/composed/ that no row names is one whose row was removed: it stands and goes stale unseen
+    let mut left = Vec::new();
+    md_files(Path::new("docs/composed"), &mut left);
+    left.sort();
+    for f in left {
+        if !rows.iter().any(|p| Path::new(&p.page) == Path::new(&f)) {
+            off.push(format!("{f} (no row names it)"));
+            if !check {
+                std::fs::remove_file(&f)?;
+            }
+        }
+    }
+    for p in rows {
         let want = written(&p)?;
         let path = Path::new(&p.page);
         let has = std::fs::read_to_string(path).ok();
