@@ -53,6 +53,11 @@ ik backlog-go --id attended --until "$(date -d '+1 hour' -Is)" --outcomes "if th
 ik backlog-go --id attended
 has "ready" "^attended,.*skipped,.*needs a witness"
 if ikb backlog-go --id free --until "$(date -Is)" --skip-render >/dev/null 2>&1; then echo "backlog-go took an item that needs no witness"; exit 1; fi
+# a go on an item whose witness was taken away is ended all the same: ending needs no witness
+ik backlog --id lost --title "witness taken away" --witness person --needs phone --rank 9
+ik backlog-go --id lost --until "$(date -d '+1 hour' -Is)" --outcomes "if the go is open then ready shows it"
+ik set backlog --key lost --field witness=
+ik backlog-go --id lost
 # an item closed without doing is neither offered nor counted done; what it blocks stays blocked, saying so
 ik backlog --id dropme --title "dropped by the author" --note "dropped: not wanted, the author's word" --status dropped
 ik backlog --id after-dropped --title "blocked by a dropped item" --blocked-by dropme --needs phone --rank 9
