@@ -14,6 +14,7 @@ mod edit;
 mod model;
 mod name;
 mod pin;
+mod skew;
 mod text;
 mod verbs;
 
@@ -98,7 +99,9 @@ fn run() -> Result<()> {
         enter_base();
     }
     let tables = flag_value(&args, "tables").unwrap_or_else(|| "tables.toml".into());
-    let root = tad::statements::root_of(Path::new(&tables));
+    let root = tad::base::Base::in_folder(Path::new(""))
+        .with_tables_file(tables.clone().into())
+        .root();
     let all = model::load(&root)?;
     let hidden = model::machine(&root)?;
     let shown: Vec<Statement> = all
@@ -113,12 +116,17 @@ fn run() -> Result<()> {
         return Ok(());
     }
     match first {
-        "-V" | "--version" => println!("ikb {}", env!("CARGO_PKG_VERSION")),
+        "-V" | "--version" => println!(
+            "ikb {} (tad {} compiled in)",
+            env!("CARGO_PKG_VERSION"),
+            skew::COMPILED
+        ),
         "help" | "-h" | "--help" => match args.get(1).filter(|a| !a.starts_with('-')) {
             None => print!("{}", usage(&shown)),
             Some(n) => print!("{}", command_help(n, &all)?),
         },
         "set" | "remove" => {
+            skew::warn();
             let call = edit::parse(first, &args[1..])?;
             let said = if first == "set" {
                 edit::set(&tables, std::path::Path::new("data"), &call)?
@@ -281,6 +289,7 @@ fn flag_value(args: &[String], flag: &str) -> Option<String> {
 }
 
 fn record(root: &Path, tables: &str, s: &Statement) -> Result<()> {
+    skew::warn();
     let model = [Contract::records(), model::records(std::slice::from_ref(s))].concat();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let resolved = Invocation {
