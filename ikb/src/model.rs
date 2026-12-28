@@ -4,21 +4,24 @@
 use anyhow::{Context, Result};
 use argenv::{ArgBinding, EnvBinding, Record};
 use std::path::Path;
+use tad::base::Base;
 use tad::statements::{self, Kind, Param, Statement};
 
 /// Every record of the place, in order.
 pub fn load(root: &Path) -> Result<Vec<Statement>> {
-    statements::names(root, Kind::Record)
+    let base = Base::in_folder(root);
+    statements::names_in(&base, Kind::Record)
         .iter()
-        .map(|n| statements::load(root, Kind::Record, n))
+        .map(|n| statements::load_in(&base, Kind::Record, n))
         .collect()
 }
 
 /// Every query of the place, in order.
 pub fn load_queries(root: &Path) -> Vec<Statement> {
-    statements::names(root, Kind::Query)
+    let base = Base::in_folder(root);
+    statements::names_in(&base, Kind::Query)
         .iter()
-        .filter_map(|n| statements::load(root, Kind::Query, n).ok())
+        .filter_map(|n| statements::load_in(&base, Kind::Query, n).ok())
         .collect()
 }
 
