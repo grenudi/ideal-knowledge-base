@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.54.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.53.0...v0.54.0) (2026-12-28)
+
+
+### Features
+
+* ikb compiles in tad 0.20.0 and says when the installed tad is of another minor ([#263](https://github.com/grenudi/ideal-knowledge-base/issues/263)) ([bca0cf6](https://github.com/grenudi/ideal-knowledge-base/commit/bca0cf63e3d272025d086c51ac37c686d2099946))
+
 ## [0.53.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.52.1...v0.53.0) (2026-12-27)
 
 
