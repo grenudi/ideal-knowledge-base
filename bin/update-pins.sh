@@ -14,7 +14,7 @@ shift
 here=$(cd "$(dirname "$0")/.." && pwd)
 git -C "$here" fetch -q --tags origin
 only="$*"
-failed=0
+failed=0; refused=""
 # each base is followed in a worktree of its own, never in the clone the sessions working there share: a base
 # that refuses a release leaves nothing behind but that worktree, removed after it
 scratch=$(mktemp -d); trap 'rm -rf "$scratch"' EXIT
@@ -147,11 +147,13 @@ for src in $(sources_dirs); do
 		# a base named on the command line is followed for every source it pins
 		if [ -n "$only" ] && ! git -C "$HOME/Projects/$r" show "origin/main:$pinname" >/dev/null 2>&1; then continue; fi
 		rc=0; follow_one "$src" "$sname" "$latest" "$pinname" "$r" 2> "$scratch/err" || rc=$?
-		cat "$scratch/err" >&2
-		if [ "$rc" != 0 ]; then failed=1; fi
+		# said by the shell itself: a line a child process (cat) writes to a service's stderr can be lost in the journal
+		if [ -s "$scratch/err" ]; then printf '%s\n' "$(cat "$scratch/err")" >&2; fi
+		if [ "$rc" != 0 ]; then failed=1; refused="$refused $r"; fi
 		note_round "$r" "$latest" "$rc" "$(tail -n 2 "$scratch/err" | tr '\n' ' ')"
 		cd "$here"
 		git -C "$HOME/Projects/$r" worktree remove --force "$scratch/$(echo "$r" | tr / -)-$sname" 2>/dev/null || true
 	done
 done
+[ "$failed" = 0 ] || echo "update-pins: refused:$refused" >&2
 exit $failed
