@@ -37,6 +37,21 @@ printf '%s\n' "$said" | grep -q 'stray.md (no row names it)' || fail "the stray 
 ikb compose >/dev/null
 [ ! -e docs/composed/stray.md ] || fail "compose left the page no row names"
 ikb compose --check >/dev/null || fail "compose did not settle after taking the stray page out"
+# a page need not be markdown: a row may name an .rst page in docs, written from the same md column
+cat > queries/title.sql <<'SQL'
+-- An rst page for the test: a title and its underline.
+SELECT 'Title' || chr(10) || '=====' AS md;
+SQL
+ikb composed-page --page docs/title.rst --query title --about decisions-test --brief "rst page" --skip-render >/dev/null
+tad canon >/dev/null
+ikb compose --check >/dev/null 2>&1 && fail "a missing rst page passed the check"
+ikb compose >/dev/null
+[ "$(cat docs/title.rst)" = "$(printf 'Title\n=====')" ] || fail "rst page is not the md rows"
+ikb compose --check | grep -q fresh || fail "a fresh rst page failed the check"
+echo hand >> docs/title.rst
+ikb compose --check >/dev/null 2>&1 && fail "a hand-edited rst page passed the check"
+ikb compose >/dev/null
+ikb compose --check >/dev/null || fail "compose did not restore the rst page"
 # a base whose tables.toml does not declare composed_pages (a bare tad init base, as one that keeps tables.toml as
 # its own and so is never laid idealkb's part) is told so and what to do, not tad's catalog error
 bare="$work/bare"; mkdir -p "$bare" && (cd "$bare" && tad init . >/dev/null)
