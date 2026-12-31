@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.55.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.54.0...v0.55.0) (2026-12-31)
+
+
+### Features
+
+* a page row may name docs/NAME.rst; test it; note it on the playbook item ([#268](https://github.com/grenudi/ideal-knowledge-base/issues/268)) ([32fdea7](https://github.com/grenudi/ideal-knowledge-base/commit/32fdea7fbfad6f3b88208e78e8ae8cbdcfc2625a))
+
+
+### Bug Fixes
+
+* the pin round says which base it refused, the shell writing it, not a child process ([#266](https://github.com/grenudi/ideal-knowledge-base/issues/266)) ([36b0802](https://github.com/grenudi/ideal-knowledge-base/commit/36b080233d389c254c6d2a8d0a0ec48ddf05ce5f))
+
 ## [0.54.0](https://github.com/grenudi/ideal-knowledge-base/compare/v0.53.0...v0.54.0) (2026-12-28)
 
 
