@@ -122,6 +122,10 @@ fn md_files(dir: &Path, out: &mut Vec<String>) {
     }
 }
 
+/// The pages `ikb compose` wrote, one path a line, kept in the base's folder: what lets a page whose row was
+/// removed be known even where it stands outside docs/composed/.
+const MANIFEST: &str = ".composed-pages";
+
 /// Write every page (or, with `check`, compare); a page no row names is taken out (or, with `check`, named). Returns the pages that were not what their query writes:
 /// changed when writing, differing or missing when checking.
 pub fn run(check: bool, tables: &str) -> Result<Vec<String>> {
@@ -132,11 +136,34 @@ pub fn run(check: bool, tables: &str) -> Result<Vec<String>> {
     let mut left = Vec::new();
     md_files(Path::new("docs/composed"), &mut left);
     left.sort();
+    // and one outside docs/composed/ (docs/NAME.md, docs/NAME.rst) that compose wrote once: the manifest lists
+    // every page it wrote, so a listed page no row names is named the same way
+    if let Ok(listed) = std::fs::read_to_string(MANIFEST) {
+        left.extend(listed.lines().filter(|l| !l.is_empty()).map(str::to_string));
+    }
+    left.sort();
+    left.dedup();
     for f in left {
         if !rows.iter().any(|p| Path::new(&p.page) == Path::new(&f)) {
-            off.push(format!("{f} (no row names it)"));
+            if Path::new(&f).exists() {
+                off.push(format!("{f} (no row names it)"));
+            }
             if !check {
-                std::fs::remove_file(&f)?;
+                let _ = std::fs::remove_file(&f);
+            }
+        }
+    }
+    // the manifest is kept only once it stands (a base not yet written by this ikb is not failed for lacking it)
+    let mut names: Vec<&str> = rows.iter().map(|p| p.page.as_str()).collect();
+    names.sort();
+    let manifest: String = names.iter().map(|n| format!("{n}\n")).collect();
+    if !check || Path::new(MANIFEST).exists() {
+        let has = std::fs::read_to_string(MANIFEST).ok();
+        if has.as_deref() != Some(manifest.as_str()) {
+            if check {
+                off.push(format!("{MANIFEST} (the pages compose wrote)"));
+            } else {
+                std::fs::write(MANIFEST, &manifest)?;
             }
         }
     }

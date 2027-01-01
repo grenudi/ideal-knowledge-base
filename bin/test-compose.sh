@@ -52,6 +52,13 @@ echo hand >> docs/title.rst
 ikb compose --check >/dev/null 2>&1 && fail "a hand-edited rst page passed the check"
 ikb compose >/dev/null
 ikb compose --check >/dev/null || fail "compose did not restore the rst page"
+# the page stood outside docs/composed and its row is taken out: the manifest still knows it, so it is named, then taken out
+grep -v "docs/title.rst" data/composed_pages.json > data/cp.new; mv data/cp.new data/composed_pages.json  # a row gone by a merge or by hand (ikb remove would write the pages again itself)
+said=$(ikb compose --check 2>&1) && fail "a page whose row was removed passed the check"
+printf '%s\n' "$said" | grep -q 'docs/title.rst (no row names it)' || fail "the page outside docs/composed was not named: $said"
+ikb compose >/dev/null
+[ ! -e docs/title.rst ] || fail "compose left the page outside docs/composed whose row was removed"
+ikb compose --check >/dev/null || fail "compose did not settle after taking the rst page out"
 # a base whose tables.toml does not declare composed_pages (a bare tad init base, as one that keeps tables.toml as
 # its own and so is never laid idealkb's part) is told so and what to do, not tad's catalog error
 bare="$work/bare"; mkdir -p "$bare" && (cd "$bare" && tad init . >/dev/null)
