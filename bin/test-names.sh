@@ -14,7 +14,7 @@ out=$(ikb backlog --title "Ikb makes purpose names for agents and sessions" --ne
 printf '%s\n' "$out" | grep -q '^name ikb-makes-purpose-names$' || fail "a made undated id is not cut at 24, or not said as a name: $out"
 out=$(ikb decision --brief "A decision keeps its date and its length" --decision "yes" --why "test" --rejected "no" --about ikb-makes-purpose-names --skip-render)
 printf '%s\n' "$out" | grep -q '^name ' && fail "a dated id was said as a name: $out"
-printf '%s\n' "$out" | grep -q 'recorded decision 2026-' || fail "the decision was not recorded: $out"
+printf '%s\n' "$out" | grep -q 'recorded decision 20[0-9][0-9]-' || fail "the decision was not recorded: $out"
 out=$(ikb name --role builder --domain one-research --purpose ikb-makes-purpose-names) || fail "ikb name refused a name"
 [ "$out" = "b-or-impn--builder--one-research--ikb-makes-purpose-names" ] || fail "initials, one part per name part: $out"
 ikb thing --title "ideal-knowledge-base" --id ideal-knowledge-base --kind place --abbr ikb --skip-render >/dev/null
