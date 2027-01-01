@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.17.0...ikb-v0.18.0) (2027-01-01)
+
+
+### Features
+
+* compose knows the pages it wrote, so one whose row went is named and taken out ([#269](https://github.com/grenudi/ideal-knowledge-base/issues/269)) ([751a35e](https://github.com/grenudi/ideal-knowledge-base/commit/751a35ed221d094c58b08ddb9e98c94006f56b1e))
+
 ## [0.17.0](https://github.com/grenudi/ideal-knowledge-base/compare/ikb-v0.16.0...ikb-v0.17.0) (2026-12-28)
 
 
